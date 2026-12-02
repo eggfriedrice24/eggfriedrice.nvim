@@ -52,21 +52,21 @@ function M.get(c, config)
 		LspInlayHint = { fg = c.comment },
 		LspInfoBorder = { fg = c.border },
 
-		-- Semantic tokens: types (blue)
-		["@lsp.type.class"] = { fg = c.blue },
-		["@lsp.type.interface"] = { fg = c.blue },
-		["@lsp.type.struct"] = { fg = c.blue },
-		["@lsp.type.enum"] = { fg = c.blue },
-		["@lsp.type.union"] = { fg = c.blue }, -- rust-analyzer
-		["@lsp.type.type"] = { fg = c.blue },
-		["@lsp.type.typeAlias"] = { fg = c.blue },
-		["@lsp.type.typeParameter"] = { fg = c.blue },
-		["@lsp.type.builtinType"] = { fg = c.blue }, -- rust-analyzer: i32, str
-		["@lsp.type.record"] = { fg = c.blue }, -- jdtls
+		-- Semantic tokens: types (pale yolk)
+		["@lsp.type.class"] = { fg = c.yellow_bright },
+		["@lsp.type.interface"] = { fg = c.yellow_bright },
+		["@lsp.type.struct"] = { fg = c.yellow_bright },
+		["@lsp.type.enum"] = { fg = c.yellow_bright },
+		["@lsp.type.union"] = { fg = c.yellow_bright }, -- rust-analyzer
+		["@lsp.type.type"] = { fg = c.yellow_bright },
+		["@lsp.type.typeAlias"] = { fg = c.yellow_bright },
+		["@lsp.type.typeParameter"] = { fg = c.yellow_bright },
+		["@lsp.type.builtinType"] = { fg = c.yellow_bright }, -- rust-analyzer: i32, str
+		["@lsp.type.record"] = { fg = c.yellow_bright }, -- jdtls
 
-		-- Semantic tokens: modules (cyan)
-		["@lsp.type.namespace"] = { fg = c.cyan }, -- Go packages, Python modules
-		["@lsp.type.toolModule"] = { fg = c.cyan }, -- rust-analyzer: #[rustfmt::skip]
+		-- Semantic tokens: modules are names (text)
+		["@lsp.type.namespace"] = { fg = c.fg }, -- Go packages, Python modules
+		["@lsp.type.toolModule"] = { fg = c.fg }, -- rust-analyzer: #[rustfmt::skip]
 
 		-- Semantic tokens: callables (yellow); a declaration keeps the bold
 		-- treesitter gives definitions, and says so itself where it can
@@ -83,29 +83,30 @@ function M.get(c, config)
 
 		-- Semantic tokens: keywords. Servers send few; the ones they do send
 		-- are mostly declarations and modifiers (jdtls public, static)
-		["@lsp.type.keyword"] = { fg = c.orange },
-		["@lsp.type.modifier"] = { fg = c.orange },
+		["@lsp.type.keyword"] = { fg = c.yellow_bright },
+		["@lsp.type.modifier"] = { fg = c.yellow_bright },
 
-		-- Semantic tokens: the rare purple (this/self, annotations)
-		["@lsp.type.selfKeyword"] = { fg = c.purple }, -- rust-analyzer: self
-		["@lsp.type.selfTypeKeyword"] = { fg = c.purple }, -- rust-analyzer: Self
-		["@lsp.type.selfParameter"] = { fg = c.purple }, -- basedpyright: self
-		["@lsp.type.clsParameter"] = { fg = c.purple }, -- basedpyright: cls
-		["@lsp.type.decorator"] = { fg = c.purple },
-		["@lsp.type.annotation"] = { fg = c.purple }, -- jdtls: @Override
-		["@lsp.type.lifetime"] = { fg = c.purple }, -- rust-analyzer: 'a
-		["@lsp.type.derive"] = { fg = c.purple }, -- rust-analyzer: #[derive(Debug)]
-		["@lsp.type.deriveHelper"] = { fg = c.purple },
-		["@lsp.type.builtinAttribute"] = { fg = c.purple },
-		["@lsp.type.label"] = { fg = c.purple }, -- rust-analyzer: 'outer
+		-- Semantic tokens: this/self are literals (rose); annotations, lifetimes
+		-- and labels go with control flow (blue)
+		["@lsp.type.selfKeyword"] = { fg = c.red }, -- rust-analyzer: self
+		["@lsp.type.selfTypeKeyword"] = { fg = c.red }, -- rust-analyzer: Self
+		["@lsp.type.selfParameter"] = { fg = c.red }, -- basedpyright: self
+		["@lsp.type.clsParameter"] = { fg = c.red }, -- basedpyright: cls
+		["@lsp.type.decorator"] = { fg = c.blue },
+		["@lsp.type.annotation"] = { fg = c.blue }, -- jdtls: @Override
+		["@lsp.type.lifetime"] = { fg = c.blue }, -- rust-analyzer: 'a
+		["@lsp.type.derive"] = { fg = c.blue }, -- rust-analyzer: #[derive(Debug)]
+		["@lsp.type.deriveHelper"] = { fg = c.blue },
+		["@lsp.type.builtinAttribute"] = { fg = c.blue },
+		["@lsp.type.label"] = { fg = c.blue }, -- rust-analyzer: 'outer
 
-		-- Semantic tokens: the parts of a string that are not text (cyan)
-		["@lsp.type.escapeSequence"] = { fg = c.cyan }, -- rust-analyzer
-		["@lsp.type.formatSpecifier"] = { fg = c.cyan }, -- rust-analyzer: {} in println!
+		-- Semantic tokens: the parts of a string that are not text (blue)
+		["@lsp.type.escapeSequence"] = { fg = c.blue }, -- rust-analyzer
+		["@lsp.type.formatSpecifier"] = { fg = c.blue }, -- rust-analyzer: {} in println!
 
-		-- Semantic tokens: literals (orange)
-		["@lsp.type.enumMember"] = { fg = c.orange },
-		["@lsp.type.builtinConstant"] = { fg = c.orange }, -- basedpyright: True, None
+		-- Semantic tokens: literals (rose)
+		["@lsp.type.enumMember"] = { fg = c.red },
+		["@lsp.type.builtinConstant"] = { fg = c.red }, -- basedpyright: True, None
 
 		-- Semantic tokens: names stay with treesitter. Servers send
 		-- SCREAMING_CASE constants as variables, and lua_ls sends a called
