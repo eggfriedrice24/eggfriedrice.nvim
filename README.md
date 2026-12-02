@@ -1,6 +1,6 @@
 # eggfriedrice
 
-A dark, warm Neovim colorscheme that leans into its name: yolk-yellow literals, rice-cream text, and scallion-green strings on a navy background inspired by [halcyon](https://github.com/bchiang7/halcyon-vscode). Token roles follow [One Dark Pro](https://github.com/Binaryify/OneDark-Pro): red identifiers, purple keywords, green strings. Yellow is the signature and carries functions, types and builtins plus everything One Dark Pro paints orange: numbers, booleans, constants, attributes. Operators are blue where One Dark Pro uses cyan.
+A dark, calm Neovim colorscheme that leans into its name: yolk-yellow functions, rice-cream text and scallion-green strings on a navy background inspired by [halcyon](https://github.com/bchiang7/halcyon-vscode). Names stay plain text, so colour marks only what you scan for: yellow carries every function, orange carries declarations and literals, rose carries control flow, blue carries types. JSX and TSX pair rose tags with orange attributes.
 
 ![preview](assets/preview.svg)
 
@@ -10,20 +10,20 @@ The preview is generated from the palette by `make preview`, so it never drifts 
 
 | Role | Color | Hex |
 | ------------------------------------------ | ----------- | --------- |
-| Variables, fields, keys, tags, errors | Red | `#e06c75` |
-| Keywords, decorators | Purple | `#c084fc` |
-| Functions, types, builtins, numbers, booleans, constants | Yolk yellow | `#ffc940` |
-| Operators | Blue | `#6cb8ff` |
-| Strings | Scallion | `#60e654` |
-| Escapes, enum members, accents | Teal | `#78e2d6` |
-| Text | Rice cream | `#d8d3c3` |
-| Punctuation | Muted | `#a8a396` |
-| Comments | Blue gray | `#8695b7` |
+| Functions and methods (definitions bold) | Yolk yellow | `#ffc940` |
+| Declaration keywords, numbers, booleans, constants, attributes | Orange | `#f8a16b` |
+| Control flow, tags, errors | Rose | `#e58b97` |
+| Types, constructors, links | Blue | `#7db6fe` |
+| Strings | Scallion | `#93d67b` |
+| Modules, escapes, regex, the one accent | Teal | `#65d9d9` |
+| `self`, decorators, labels, doc tags | Purple | `#bb8eec` |
+| Text: variables, parameters, fields, operators | Rice cream | `#ccc5b7` |
+| Punctuation | Muted | `#a49e94` |
+| Comments | Blue gray | `#738698` |
 | Background | Navy | `#0d111a` |
-| Line numbers, dividers | Gutter | `#586480` |
-| Dormant, not assigned to any group | Orange | `#fc9a2c` |
+| Line numbers, dividers | Gutter | `#5b6577` |
 
-Fields and properties are red on both declaration and access, like One Dark Pro. Diff backgrounds are tints at one OKLCH lightness and chroma in each accent's hue, and search backgrounds are blends. Both are computed at load time, so overriding a palette color carries through everywhere.
+Variables, parameters and fields are plain text on declaration and on access. Diff backgrounds are tints at one OKLCH lightness and chroma in each accent's hue, and search backgrounds are blends. Both are computed at load time, so overriding a palette color carries through everywhere.
 
 A bright tier (`red_bright`, `green_bright`, `yellow_bright`, `blue_bright`, `purple_bright`, `cyan_bright`, `fg_bright`) lifts each accent 0.04 OKLCH lightness with its hue held. It fills ANSI slots 9 to 15 in `:terminal` and in the extras, so bold terminal text reads as the same color, only lit.
 
