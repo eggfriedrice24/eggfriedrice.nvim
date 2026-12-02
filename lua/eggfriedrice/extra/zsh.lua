@@ -5,9 +5,9 @@ local M = {}
 
 M.app = "zsh_syntax"
 
----Same roles as the editor: commands are functions (yellow), quoted
----words are strings (green), $vars are variables (red), redirections
----and separators are operators (blue), options are cyan like escapes.
+---Same roles as the editor: commands are calls (yolk), quoted words are
+---strings (green), control words, substitutions and "$vars" blue (the
+---non-literal parts of a string), options plain text, operators muted.
 ---Names are zsh-syntax-highlighting's own. zsh 5.9 knows bold, standout
 ---and underline only, so nothing here is italic.
 ---@param c table
@@ -19,8 +19,8 @@ function M.roles(c)
 		{ "default", { fg = "fg" } },
 		{ "arg0", { fg = "fg" } },
 		{ "unknown-token", { fg = "red", bold = true, underline = true } },
-		{ "reserved-word", { fg = "purple" } },
-		{ "history-expansion", { fg = "purple" } },
+		{ "reserved-word", { fg = "blue" } },
+		{ "history-expansion", { fg = "blue" } },
 		{ "" },
 		{ "command", { fg = "yellow" } },
 		{ "builtin", { fg = "yellow" } },
@@ -36,28 +36,28 @@ function M.roles(c)
 		{ "autodirectory", { fg = "fg", underline = true } },
 		{ "globbing", { fg = "blue" } },
 		{ "" },
-		{ "single-hyphen-option", { fg = "cyan" } },
-		{ "double-hyphen-option", { fg = "cyan" } },
+		{ "single-hyphen-option", { fg = "fg" } },
+		{ "double-hyphen-option", { fg = "fg" } },
 		{ "" },
 		{ "single-quoted-argument", { fg = "green" } },
 		{ "double-quoted-argument", { fg = "green" } },
 		{ "dollar-quoted-argument", { fg = "green" } },
 		{ "rc-quote", { fg = "green" } },
-		{ "dollar-double-quoted-argument", { fg = "red" } },
-		{ "back-double-quoted-argument", { fg = "cyan" } },
-		{ "back-dollar-quoted-argument", { fg = "cyan" } },
-		{ "back-quoted-argument", { fg = "cyan" } },
-		{ "back-quoted-argument-delimiter", { fg = "cyan" } },
-		{ "command-substitution", { fg = "cyan" } },
-		{ "command-substitution-delimiter", { fg = "cyan" } },
-		{ "process-substitution", { fg = "cyan" } },
-		{ "process-substitution-delimiter", { fg = "cyan" } },
+		{ "dollar-double-quoted-argument", { fg = "blue" } },
+		{ "back-double-quoted-argument", { fg = "blue" } },
+		{ "back-dollar-quoted-argument", { fg = "blue" } },
+		{ "back-quoted-argument", { fg = "blue" } },
+		{ "back-quoted-argument-delimiter", { fg = "blue" } },
+		{ "command-substitution", { fg = "blue" } },
+		{ "command-substitution-delimiter", { fg = "blue" } },
+		{ "process-substitution", { fg = "blue" } },
+		{ "process-substitution-delimiter", { fg = "blue" } },
 		{ "" },
-		{ "assign", { fg = "red" } },
-		{ "redirection", { fg = "blue" } },
-		{ "commandseparator", { fg = "blue" } },
-		{ "named-fd", { fg = "blue" } },
-		{ "numeric-fd", { fg = "blue" } },
+		{ "assign", { fg = "fg_dark" } },
+		{ "redirection", { fg = "fg_dark" } },
+		{ "commandseparator", { fg = "fg_dark" } },
+		{ "named-fd", { fg = "fg_dark" } },
+		{ "numeric-fd", { fg = "fg_dark" } },
 		{ "comment", { fg = "comment" } },
 	}
 end
