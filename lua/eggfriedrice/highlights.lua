@@ -84,7 +84,7 @@ function M.get(c, config)
 		SpellRare = { undercurl = true, sp = c.hint },
 
 		-- Misc UI
-		Directory = { fg = c.yellow_bright },
+		Directory = { fg = c.yellow },
 		Title = { fg = c.yellow, bold = true },
 		Conceal = { fg = c.comment },
 		MatchParen = { fg = c.yellow, bold = true },
@@ -110,19 +110,19 @@ function M.get(c, config)
 		Repeat = { fg = c.blue },
 		Label = { fg = c.blue },
 		Operator = { fg = c.fg_dark },
-		Keyword = { fg = c.yellow_bright },
+		Keyword = { fg = c.fg_dark },
 		Exception = { fg = c.blue },
 
-		PreProc = { fg = c.yellow_bright },
-		Include = { fg = c.yellow_bright },
-		Define = { fg = c.yellow_bright },
+		PreProc = { fg = c.fg_dark },
+		Include = { fg = c.fg_dark },
+		Define = { fg = c.fg_dark },
 		Macro = { fg = c.yellow },
-		PreCondit = { fg = c.yellow_bright },
+		PreCondit = { fg = c.fg_dark },
 
 		Type = { fg = c.yellow },
-		StorageClass = { fg = c.yellow_bright },
-		Structure = { fg = c.yellow_bright },
-		Typedef = { fg = c.yellow_bright },
+		StorageClass = { fg = c.fg_dark },
+		Structure = { fg = c.fg_dark },
+		Typedef = { fg = c.fg_dark },
 
 		Special = { fg = c.blue },
 		SpecialChar = { fg = c.blue },

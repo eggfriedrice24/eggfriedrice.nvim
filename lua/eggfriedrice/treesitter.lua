@@ -4,23 +4,23 @@
 
 local M = {}
 
----Treesitter captures. Role map: cool quiet text, one warm family for
----structure, very few other hues.
+---Treesitter captures. Role map: cool quiet text, the yolk for the names you
+---scan for, keywords receding with the punctuation, very few other hues.
 ---fg = names: variables, parameters, fields, properties, object keys, modules;
 ---yellow (yolk) = functions, called or defined alike, and types: what you scan for;
----yellow_bright (pale yolk) = declaration keywords (const, function, import,
----type, local, #include);
+---fg_dark = declaration keywords (const, function, import, type, local,
+---#include), operators and punctuation;
 ---blue = control flow (if, for, return, throw, await, not, or), JSX/HTML
 ---attributes, decorators and doc-comment tags, and the non-literal parts of
 ---strings (escapes, format verbs, ${ } braces);
 ---red (rose) = literals (numbers, booleans, nil, constants) and tags;
----green = strings; fg_dark = operators and punctuation.
+---green = strings.
 ---@param c table
 ---@param config eggfriedrice.Config
 ---@return table<string, vim.api.keyset.highlight>
 function M.get(c, config)
 	local definition = { fg = c.yellow }
-	local declare = { fg = c.yellow_bright }
+	local declare = { fg = c.fg_dark }
 	local type = { fg = c.yellow }
 	local control = { fg = c.blue }
 	local literal = { fg = c.red }
@@ -87,10 +87,10 @@ function M.get(c, config)
 		-- Operators recede with the punctuation
 		["@operator"] = { fg = c.fg_dark },
 
-		-- Keywords. Declarations pale yolk, control flow blue. Every subcapture
+		-- Keywords. Declarations recede with the punctuation, control flow blue. Every subcapture
 		-- is set, so runtime default links (@keyword.operator -> Operator)
 		-- cannot pull one toward another role. Lua's `end` and `then` follow
-		-- their construct: function end pale yolk, if/for end blue.
+		-- their construct: function end muted, if/for end blue.
 		["@keyword"] = declare, -- const, let, var, local, struct, enum
 		["@keyword.function"] = declare, -- function, func, fn, def
 		["@keyword.import"] = declare, -- import, export, from, as, package, use
@@ -127,7 +127,7 @@ function M.get(c, config)
 		["@comment.todo"] = { fg = c.bg, bg = c.yellow, bold = true },
 		["@comment.note"] = { fg = c.bg, bg = c.info, bold = true },
 
-		-- Markup: headings yolk, inline code and links pale yolk, emphasis by
+		-- Markup: headings yolk, inline code green, links blue, emphasis by
 		-- weight and slant, list markers blue
 		["@markup.strong"] = { fg = c.fg_bright, bold = true },
 		["@markup.italic"] = { fg = c.fg, italic = true },
@@ -141,11 +141,11 @@ function M.get(c, config)
 		["@markup.heading.5"] = { fg = c.yellow, bold = true },
 		["@markup.heading.6"] = { fg = c.yellow, bold = true },
 		["@markup.quote"] = { fg = c.comment, italic = true },
-		["@markup.math"] = { fg = c.yellow_bright },
-		["@markup.link"] = { fg = c.yellow_bright },
-		["@markup.link.label"] = { fg = c.yellow_bright, underline = true },
+		["@markup.math"] = { fg = c.green },
+		["@markup.link"] = { fg = c.blue },
+		["@markup.link.label"] = { fg = c.blue, underline = true },
 		["@markup.link.url"] = { fg = c.comment, underline = true },
-		["@markup.raw"] = { fg = c.yellow_bright },
+		["@markup.raw"] = { fg = c.green },
 		["@markup.raw.block"] = { fg = c.fg },
 		["@markup.list"] = control,
 		["@markup.list.checked"] = { fg = c.green },
