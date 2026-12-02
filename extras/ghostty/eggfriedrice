@@ -3,18 +3,18 @@
 # install: copy to ~/.config/ghostty/themes/eggfriedrice and set `theme = eggfriedrice`
 
 background = #0d111a
-foreground = #ccc5b7
+foreground = #b5c0d3
 
 cursor-color = #ffc940
 cursor-text = #0d111a
 
 selection-background = #22314e
-selection-foreground = #ccc5b7
+selection-foreground = #b5c0d3
 
 # matches blend yellow into the background; the current match is lit
 # enough to carry dark text
 search-background = #423922
-search-foreground = #ccc5b7
+search-foreground = #b5c0d3
 search-selected-background = #c19832
 search-selected-foreground = #0d111a
 
@@ -23,24 +23,24 @@ unfocused-split-fill = #080b13
 unfocused-split-opacity = 0.85
 
 window-titlebar-background = #080b13
-window-titlebar-foreground = #ccc5b7
+window-titlebar-foreground = #b5c0d3
 
-palette = 0=#121721
+palette = 0=#182030
 palette = 1=#e58b97
 palette = 2=#93d67b
 palette = 3=#ffc940
 palette = 4=#7db6fe
 palette = 5=#bb8eec
 palette = 6=#65d9d9
-palette = 7=#ccc5b7
-palette = 8=#738698
+palette = 7=#b5c0d3
+palette = 8=#7786a8
 palette = 9=#fa9eaa
 palette = 10=#a6ea8e
 palette = 11=#ffdf88
 palette = 12=#9fc9ff
 palette = 13=#cea2fe
 palette = 14=#7aeded
-palette = 15=#ede7dc
+palette = 15=#dfe7f4
 
 # derive the 256-color cube from these sixteen instead of the xterm defaults
 palette-generate = true

@@ -89,16 +89,17 @@ local function roles(c)
 	return {
 		-- code, matching lua/eggfriedrice/treesitter.lua
 		text = { fill = c.fg },
-		keyword = { fill = c.purple },
+		keyword = { fill = c.yellow_bright }, -- declarations
+		control = { fill = c.blue },
 		fn = { fill = c.yellow },
-		type = { fill = c.yellow },
-		const = { fill = c.yellow },
-		module = { fill = c.yellow },
+		type = { fill = c.yellow_bright },
+		const = { fill = c.red },
+		module = { fill = c.fg },
 		string = { fill = c.green },
-		var = { fill = c.red },
-		op = { fill = c.blue },
-		escape = { fill = c.cyan },
-		special = { fill = c.purple },
+		var = { fill = c.fg },
+		op = { fill = c.fg_dark },
+		escape = { fill = c.blue },
+		special = { fill = c.blue },
 		punct = { fill = c.fg_dark },
 		comment = { fill = c.comment, italic = true },
 		-- editor UI, matching lua/eggfriedrice/highlights.lua
@@ -111,10 +112,10 @@ local function roles(c)
 		dirty = { fill = c.cyan },
 		prompt = { fill = c.cyan, bold = true },
 		cmd = { fill = c.yellow },
-		opt = { fill = c.cyan },
+		opt = { fill = c.fg },
 		muted = { fill = c.fg_dark },
 		subtle = { fill = c.comment },
-		folder = { fill = c.blue, bold = true },
+		folder = { fill = c.yellow_bright, bold = true },
 		exec = { fill = c.green },
 		link = { fill = c.cyan },
 		write = { fill = c.yellow },
@@ -141,6 +142,7 @@ local function tok(role)
 end
 
 local kw = tok("keyword")
+local ctl = tok("control")
 local fn = tok("fn")
 local ty = tok("type")
 local const = tok("const")
@@ -326,7 +328,7 @@ local TYPESCRIPT = {
 	{ kw("const"), " ", const("MAX_RETRIES"), " ", op("="), " ", const("3") },
 	{ kw("export"), " ", kw("const"), " ", fn("boot"), " ", op("="), " ", kw("async"), " ", punct("("), var("cfg"), punct(":"), " ", ty("Config"), punct(")"), " ", op("=>"), " ", punct("{") },
 	{ "  ", kw("const"), " ", var("url"), " ", op("="), " ", str("`https://"), special("${"), var("cfg"), punct("."), var("host"), special("}"), str(":"), special("${"), var("cfg"), punct("."), var("port"), special("}"), str("`") },
-	{ "  ", kw("return"), " ", fn("serve", "cursearch"), punct("("), var("url"), punct(","), " ", punct("{"), " ", var("retries"), punct(":"), " ", const("MAX_RETRIES"), punct(","), " ", var("tls"), punct(":"), " ", const("true"), " ", punct("})") },
+	{ "  ", ctl("return"), " ", fn("serve", "cursearch"), punct("("), var("url"), punct(","), " ", punct("{"), " ", var("retries"), punct(":"), " ", const("MAX_RETRIES"), punct(","), " ", var("tls"), punct(":"), " ", const("true"), " ", punct("})") },
 	{ punct("}") },
 }
 
@@ -342,7 +344,7 @@ local GO = {
 	{},
 	{ kw("func"), " ", punct("("), var("s"), " ", op("*"), ty("Server"), punct(")"), " ", fn("Start"), punct("()"), " ", ty("error"), " ", punct("{") },
 	{ "    ", mod("log"), punct("."), fn("Printf"), punct("("), str('"listening on %s'), esc("\\n"), str('"'), punct(","), " ", var("s"), punct("."), var("Addr"), punct(")") },
-	{ "    ", kw("return"), " ", mod("http"), punct("."), fn("ListenAndServe"), punct("("), var("s"), punct("."), var("Addr"), punct(","), " ", const("nil"), punct(")") },
+	{ "    ", ctl("return"), " ", mod("http"), punct("."), fn("ListenAndServe"), punct("("), var("s"), punct("."), var("Addr"), punct(","), " ", const("nil"), punct(")") },
 	{ punct("}") },
 }
 

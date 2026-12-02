@@ -6,15 +6,15 @@
 
 @define-color bg_dark #080b13;
 @define-color bg #0d111a;
-@define-color bg_light #121721;
+@define-color bg_light #182030;
 @define-color selection #22314e;
 @define-color fg_gutter #3e4757;
 @define-color fg_gutter_ui #5b6577;
 @define-color border #576173;
-@define-color fg #ccc5b7;
-@define-color fg_dark #a49e94;
-@define-color fg_bright #ede7dc;
-@define-color comment #738698;
+@define-color fg #b5c0d3;
+@define-color fg_dark #8590a2;
+@define-color fg_bright #dfe7f4;
+@define-color comment #7786a8;
 @define-color yellow #ffc940;
 @define-color orange #f8a16b;
 @define-color green #93d67b;
@@ -30,7 +30,7 @@
 @define-color cyan_bright #7aeded;
 @define-color search #423922;
 @define-color search_selected #c19832;
-@define-color scope #45515f;
+@define-color scope #475168;
 @define-color diff_add #23361d;
 @define-color diff_change #172435;
 @define-color diff_delete #341117;

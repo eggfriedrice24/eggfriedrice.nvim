@@ -21,62 +21,62 @@
 :root,
 zen-workspace {
   --zen-primary-color: #ffc940 !important;
-  --toolbox-textcolor: #ccc5b7 !important;
+  --toolbox-textcolor: #b5c0d3 !important;
   --toolbar-color-scheme: dark !important;
   color-scheme: dark !important;
 }
 
 /* the url bar surface, defined on the element itself */
 .urlbar-background {
-  --zen-urlbar-background-base: #121721 !important;
-  --zen-urlbar-background-transparent: #121721 !important;
+  --zen-urlbar-background-base: #182030 !important;
+  --zen-urlbar-background-transparent: #182030 !important;
 }
 
 :root {
   /* branding surfaces every derived color mixes from */
   --zen-branding-dark: #080b13 !important;
-  --zen-branding-paper: #ccc5b7 !important;
+  --zen-branding-paper: #b5c0d3 !important;
 
   /* derived surfaces, pinned so they stay navy instead of tinting toward the accent */
   --zen-colors-primary: #0d111a !important;
-  --zen-colors-secondary: #121721 !important;
+  --zen-colors-secondary: #182030 !important;
   --zen-colors-tertiary: #080b13 !important;
   --zen-colors-hover-bg: #22314e !important;
-  --zen-colors-primary-foreground: #ccc5b7 !important;
+  --zen-colors-primary-foreground: #b5c0d3 !important;
   --zen-colors-border: #3e4757 !important;
   --zen-colors-border-contrast: #3e4757 !important;
-  --zen-colors-input-bg: #121721 !important;
+  --zen-colors-input-bg: #182030 !important;
   --zen-themed-toolbar-bg-transparent: #0d111a !important;
-  --zen-toolbar-element-bg: #121721 !important;
+  --zen-toolbar-element-bg: #182030 !important;
   --zen-toolbar-element-bg-hover: #22314e !important;
   --zen-dialog-background: #080b13 !important;
   --zen-input-border-color: #3e4757 !important;
 
   /* toolbars */
   --toolbar-background-color: #0d111a !important;
-  --toolbar-color: #ccc5b7 !important;
-  --toolbar-text-color: #ccc5b7 !important;
-  --toolbarbutton-icon-fill: #a49e94 !important;
+  --toolbar-color: #b5c0d3 !important;
+  --toolbar-text-color: #b5c0d3 !important;
+  --toolbarbutton-icon-fill: #8590a2 !important;
   --toolbarbutton-background-color-hover: #22314e !important;
   --toolbarbutton-background-color-active: #22314e !important;
   --chrome-content-separator-color: #3e4757 !important;
 
   /* tabs */
-  --tab-background-color-selected: #121721 !important;
+  --tab-background-color-selected: #182030 !important;
   --tab-background-color-hover: #22314e !important;
-  --tab-selected-textcolor: #ccc5b7 !important;
+  --tab-selected-textcolor: #b5c0d3 !important;
 
   /* url bar and its results */
-  --toolbar-field-background-color: #121721 !important;
+  --toolbar-field-background-color: #182030 !important;
   --urlbar-box-background-color-focus: #22314e !important;
   --urlbar-box-background-color-active: #22314e !important;
-  --urlbar-box-text-color: #ccc5b7 !important;
-  --urlbar-box-text-color-hover: #ccc5b7 !important;
+  --urlbar-box-text-color: #b5c0d3 !important;
+  --urlbar-box-text-color-hover: #b5c0d3 !important;
   --urlbarView-result-button-selected-background-color: #22314e !important;
-  --urlbarView-result-button-selected-color: #ccc5b7 !important;
+  --urlbarView-result-button-selected-color: #b5c0d3 !important;
   --urlbarview-background-color-hover: #22314e !important;
-  --urlbarview-text-color-secondary: #738698 !important;
-  --text-color-deemphasized: #738698 !important;
+  --urlbarview-text-color-secondary: #7786a8 !important;
+  --text-color-deemphasized: #7786a8 !important;
   --link-color: #bb8eec !important;
 
   /* panels and sidebar */
@@ -84,18 +84,18 @@ zen-workspace {
   --arrowpanel-border-color: #3e4757 !important;
   --panel-separator-color: #3e4757 !important;
   --sidebar-background-color: #080b13 !important;
-  --sidebar-text-color: #ccc5b7 !important;
+  --sidebar-text-color: #b5c0d3 !important;
   --lwt-sidebar-highlight-background-color: #22314e !important;
-  --lwt-sidebar-highlight-text-color: #ccc5b7 !important;
+  --lwt-sidebar-highlight-text-color: #b5c0d3 !important;
 
   /* new tab, primary buttons and inputs */
   --newtab-background-color: #0d111a !important;
-  --newtab-text-primary-color: #ccc5b7 !important;
+  --newtab-text-primary-color: #b5c0d3 !important;
   --in-content-primary-button-background: #ffc940 !important;
   --in-content-primary-button-background-hover: #ffdf88 !important;
   --in-content-primary-button-background-active: #ffdf88 !important;
   --in-content-primary-button-text-color: #0d111a !important;
-  --input-color: #ccc5b7 !important;
+  --input-color: #b5c0d3 !important;
   --input-border-color: #3e4757 !important;
   --focus-outline-color: #ffc940 !important;
 }
