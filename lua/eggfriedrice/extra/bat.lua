@@ -24,8 +24,8 @@ local settings = {
 -- delimiters keep the string color so quotes are not greyed out.
 --
 -- The token kinds follow the editor's tree-sitter captures: control
--- keywords are blue and declaration keywords (storage, imports) and types
--- pale yolk, literals rose, names and modules plain text, operators muted,
+-- keywords are blue, declaration keywords (storage, imports) muted with
+-- the operators, functions and types yolk, literals rose, names and modules plain text,
 -- a regex is blue with muted delimiters, interpolation marks are blue. A
 -- grammar scores a selector by
 -- the atoms of its deepest match, so a selector inside a regex repeats the
@@ -121,8 +121,8 @@ function M.roles(c)
 		{ "escape", { fg = "blue" } },
 		{ "enum_member", { fg = "red" } },
 		{ "keyword", { fg = "blue" } },
-		{ "import", { fg = "yellow_bright" } },
-		{ "storage", { fg = "yellow_bright" } },
+		{ "import", { fg = "fg_dark" } },
+		{ "storage", { fg = "fg_dark" } },
 		{ "decorator", { fg = "blue" } },
 		{ "function", { fg = "yellow" } },
 		{ "type", { fg = "yellow" } },
@@ -146,8 +146,8 @@ function M.roles(c)
 		{ "markup_heading", { fg = "yellow", bold = true } },
 		{ "markup_bold", { fg = "fg_bright", bold = true } },
 		{ "markup_italic", { italic = true } },
-		{ "markup_link", { fg = "yellow_bright", underline = true } },
-		{ "markup_code", { fg = "yellow_bright" } },
+		{ "markup_link", { fg = "blue", underline = true } },
+		{ "markup_code", { fg = "green" } },
 		{ "markup_list", { fg = "blue" } },
 		{ "markup_quote", { fg = "comment", italic = true } },
 		{ "diff_inserted", { fg = "green" } },

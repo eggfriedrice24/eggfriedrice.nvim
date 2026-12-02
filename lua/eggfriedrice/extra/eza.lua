@@ -16,7 +16,7 @@ function M.roles(c)
 			"filekinds",
 			{
 				{ "normal", { fg = "fg" } },
-				{ "directory", { fg = "yellow_bright", bold = true } },
+				{ "directory", { fg = "yellow", bold = true } },
 				{ "symlink", { fg = "cyan" } },
 				{ "pipe", { fg = "fg_dark" } },
 				{ "block_device", { fg = "orange" } },
