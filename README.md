@@ -1,6 +1,6 @@
 # eggfriedrice
 
-A dark, calm Neovim colorscheme that leans into its name: yolk-yellow functions, rice-cream text and scallion-green strings on a navy background inspired by [halcyon](https://github.com/bchiang7/halcyon-vscode). Names stay plain text, so colour marks only what you scan for: yellow carries every function, orange carries declarations and literals, rose carries control flow, blue carries types. JSX and TSX pair rose tags with orange attributes.
+A dark, calm Neovim colorscheme that leans into its name: yolk-yellow functions and scallion-green strings on a navy background inspired by [halcyon](https://github.com/bchiang7/halcyon-vscode). Text is a cool, quiet grey-blue, so one warm family carries the structure: the yolk for every function, a pale yolk for declarations and types. Beyond it there are very few hues: blue for control flow, rose for literals and tags, green for strings. Operators sit back with the punctuation.
 
 ![preview](assets/preview.svg)
 
@@ -10,22 +10,22 @@ The preview is generated from the palette by `make preview`, so it never drifts 
 
 | Role | Color | Hex |
 | ------------------------------------------ | ----------- | --------- |
-| Functions and methods (definitions bold) | Yolk yellow | `#ffc940` |
-| Declaration keywords, numbers, booleans, constants, attributes | Orange | `#f8a16b` |
-| Control flow, tags, errors | Rose | `#e58b97` |
-| Types, constructors, links | Blue | `#7db6fe` |
+| Functions and methods (definitions bold), headings | Yolk | `#ffc940` |
+| Declaration keywords, types, inline code, folders | Pale yolk | `#ffdf88` |
+| Control flow, attributes, escapes, list markers | Blue | `#7db6fe` |
+| Numbers, booleans, constants, `self`, tags | Rose | `#e58b97` |
 | Strings | Scallion | `#93d67b` |
-| Modules, escapes, regex, the one accent | Teal | `#65d9d9` |
-| `self`, decorators, labels, doc tags | Purple | `#bb8eec` |
-| Text: variables, parameters, fields, operators | Rice cream | `#ccc5b7` |
-| Punctuation | Muted | `#a49e94` |
-| Comments | Blue gray | `#738698` |
+| Text: variables, parameters, fields, modules | Grey-blue | `#b5c0d3` |
+| Punctuation and operators | Muted | `#8590a2` |
+| Comments | Slate blue | `#7786a8` |
 | Background | Navy | `#0d111a` |
-| Line numbers, dividers | Gutter | `#5b6577` |
+| Current line | Band | `#182030` |
+| Line numbers | Gutter | `#3e4757` |
+| UI only: modes, diagnostics, ANSI | Orange, teal, purple | `#f8a16b` `#65d9d9` `#bb8eec` |
 
 Variables, parameters and fields are plain text on declaration and on access. Diff backgrounds are tints at one OKLCH lightness and chroma in each accent's hue, and search backgrounds are blends. Both are computed at load time, so overriding a palette color carries through everywhere.
 
-A bright tier (`red_bright`, `green_bright`, `yellow_bright`, `blue_bright`, `purple_bright`, `cyan_bright`, `fg_bright`) lifts each accent 0.04 OKLCH lightness with its hue held. It fills ANSI slots 9 to 15 in `:terminal` and in the extras, so bold terminal text reads as the same color, only lit.
+A bright tier (`red_bright`, `green_bright`, `yellow_bright`, `blue_bright`, `purple_bright`, `cyan_bright`, `fg_bright`) lifts each accent 0.06 OKLCH lightness with its hue held. It fills ANSI slots 9 to 15 in `:terminal` and in the extras, so bold terminal text reads as the same color, only lit; `yellow_bright` is also the pale yolk of declarations and types.
 
 ## Features
 
