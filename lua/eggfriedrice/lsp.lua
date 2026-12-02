@@ -52,32 +52,32 @@ function M.get(c, config)
 		LspInlayHint = { fg = c.comment },
 		LspInfoBorder = { fg = c.border },
 
-		-- Semantic tokens: types (pale yolk)
-		["@lsp.type.class"] = { fg = c.yellow_bright },
-		["@lsp.type.interface"] = { fg = c.yellow_bright },
-		["@lsp.type.struct"] = { fg = c.yellow_bright },
-		["@lsp.type.enum"] = { fg = c.yellow_bright },
-		["@lsp.type.union"] = { fg = c.yellow_bright }, -- rust-analyzer
-		["@lsp.type.type"] = { fg = c.yellow_bright },
-		["@lsp.type.typeAlias"] = { fg = c.yellow_bright },
-		["@lsp.type.typeParameter"] = { fg = c.yellow_bright },
-		["@lsp.type.builtinType"] = { fg = c.yellow_bright }, -- rust-analyzer: i32, str
-		["@lsp.type.record"] = { fg = c.yellow_bright }, -- jdtls
+		-- Semantic tokens: types (yolk, with the functions)
+		["@lsp.type.class"] = { fg = c.yellow },
+		["@lsp.type.interface"] = { fg = c.yellow },
+		["@lsp.type.struct"] = { fg = c.yellow },
+		["@lsp.type.enum"] = { fg = c.yellow },
+		["@lsp.type.union"] = { fg = c.yellow }, -- rust-analyzer
+		["@lsp.type.type"] = { fg = c.yellow },
+		["@lsp.type.typeAlias"] = { fg = c.yellow },
+		["@lsp.type.typeParameter"] = { fg = c.yellow },
+		["@lsp.type.builtinType"] = { fg = c.yellow }, -- rust-analyzer: i32, str
+		["@lsp.type.record"] = { fg = c.yellow }, -- jdtls
 
 		-- Semantic tokens: modules are names (text)
 		["@lsp.type.namespace"] = { fg = c.fg }, -- Go packages, Python modules
 		["@lsp.type.toolModule"] = { fg = c.fg }, -- rust-analyzer: #[rustfmt::skip]
 
-		-- Semantic tokens: callables (yellow); a declaration keeps the bold
-		-- treesitter gives definitions, and says so itself where it can
+		-- Semantic tokens: callables (yellow); a declaration looks like a call,
+		-- as in treesitter
 		["@lsp.type.function"] = { fg = c.yellow },
 		["@lsp.type.method"] = { fg = c.yellow },
 		["@lsp.type.member"] = { fg = c.yellow }, -- ts_ls: methods and function-valued keys
 		["@lsp.type.macro"] = { fg = c.yellow }, -- rust-analyzer: println!
 		["@lsp.type.procMacro"] = { fg = c.yellow },
 		["@lsp.type.magicFunction"] = { fg = c.yellow }, -- basedpyright: __init__
-		["@lsp.typemod.function.declaration"] = { fg = c.yellow, bold = true },
-		["@lsp.typemod.method.declaration"] = { fg = c.yellow, bold = true },
+		["@lsp.typemod.function.declaration"] = { fg = c.yellow },
+		["@lsp.typemod.method.declaration"] = { fg = c.yellow },
 		["@lsp.typemod.function.defaultLibrary"] = { fg = c.yellow }, -- len, append, require
 		["@lsp.typemod.method.defaultLibrary"] = { fg = c.yellow },
 

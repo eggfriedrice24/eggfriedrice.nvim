@@ -25,11 +25,11 @@ function M.get(config)
 		fg_gutter = "#3e4757", -- decorative: whitespace, indent guides, scrollbar thumbs (2:1)
 		fg_gutter_ui = "#5b6577", -- readable gutter: line numbers, splits, inactive statusline (3.2:1)
 
-		-- Accents. In code: one warm family for structure (yolk calls and
-		-- definitions, pale yolk declarations and types), blue control flow,
+		-- Accents. In code: one warm family for structure (yolk functions and
+		-- types, pale yolk declaration keywords), blue control flow,
 		-- rose literals and tags, green strings. Orange, cyan and purple serve
 		-- the UI (modes, folders, diagnostics, ANSI) and stay out of code.
-		yellow = "#ffc940", -- yolk, fixed: calls and definitions, headings, cursor (12.3:1)
+		yellow = "#ffc940", -- yolk, fixed: functions and types, headings, cursor (12.3:1)
 		orange = "#f8a16b", -- UI: modes, ANSI (9.3:1)
 		red = "#e58b97", -- rose: numbers, booleans, nil, constants, tags (7.6:1)
 		green = "#93d67b", -- strings (10.9:1)
@@ -42,7 +42,7 @@ function M.get(config)
 		-- to the gamut), so bold terminal text reads as the same colour.
 		red_bright = "#fa9eaa",
 		green_bright = "#a6ea8e",
-		yellow_bright = "#ffdf88", -- pale yolk: declaration keywords and types in code (14.5:1)
+		yellow_bright = "#ffdf88", -- pale yolk: declaration keywords in code (14.5:1)
 		blue_bright = "#9fc9ff",
 		purple_bright = "#cea2fe",
 		cyan_bright = "#7aeded",

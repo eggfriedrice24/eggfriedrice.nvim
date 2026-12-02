@@ -119,7 +119,7 @@ function M.get(c, config)
 		Macro = { fg = c.yellow },
 		PreCondit = { fg = c.yellow_bright },
 
-		Type = { fg = c.yellow_bright },
+		Type = { fg = c.yellow },
 		StorageClass = { fg = c.yellow_bright },
 		Structure = { fg = c.yellow_bright },
 		Typedef = { fg = c.yellow_bright },

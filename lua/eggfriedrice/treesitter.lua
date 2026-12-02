@@ -7,9 +7,9 @@ local M = {}
 ---Treesitter captures. Role map: cool quiet text, one warm family for
 ---structure, very few other hues.
 ---fg = names: variables, parameters, fields, properties, object keys, modules;
----yellow (yolk) = calls, and definitions in bold (functions, methods);
+---yellow (yolk) = functions, called or defined alike, and types: what you scan for;
 ---yellow_bright (pale yolk) = declaration keywords (const, function, import,
----type, local, #include) and types;
+---type, local, #include);
 ---blue = control flow (if, for, return, throw, await, not, or), JSX/HTML
 ---attributes, decorators and doc-comment tags, and the non-literal parts of
 ---strings (escapes, format verbs, ${ } braces);
@@ -19,9 +19,9 @@ local M = {}
 ---@param config eggfriedrice.Config
 ---@return table<string, vim.api.keyset.highlight>
 function M.get(c, config)
-	local definition = { fg = c.yellow, bold = true }
+	local definition = { fg = c.yellow }
 	local declare = { fg = c.yellow_bright }
-	local type = { fg = c.yellow_bright }
+	local type = { fg = c.yellow }
 	local control = { fg = c.blue }
 	local literal = { fg = c.red }
 
@@ -70,7 +70,7 @@ function M.get(c, config)
 		["@attribute"] = control,
 		["@attribute.builtin"] = control,
 
-		-- Functions: calls in the yolk, definitions bold
+		-- Functions: calls and definitions in the yolk, one weight
 		["@function"] = definition,
 		["@function.method"] = definition,
 		["@function.call"] = { fg = c.yellow },
@@ -162,8 +162,8 @@ function M.get(c, config)
 		["@tag.attribute"] = control,
 		["@tag.delimiter"] = { fg = c.fg_dark },
 
-		-- CSS/SCSS: property names are text, class and id selectors are the
-		-- pale yolk of declarations, values are literals, pseudo classes and
+		-- CSS/SCSS: property names are text, class and id selectors are
+		-- types (yolk), values are literals, pseudo classes and
 		-- elements blue; tag selectors stay rose via @tag
 		["@property.css"] = { fg = c.fg },
 		["@property.scss"] = { fg = c.fg },
