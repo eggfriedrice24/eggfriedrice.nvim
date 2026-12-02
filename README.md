@@ -1,6 +1,6 @@
 # eggfriedrice
 
-A dark, calm Neovim colorscheme that leans into its name: yolk-yellow functions and scallion-green strings on a navy background inspired by [halcyon](https://github.com/bchiang7/halcyon-vscode). Text is a cool, quiet grey-blue, so one warm family carries the structure: the yolk for every function and type, a pale yolk for declaration keywords. Beyond it there are very few hues: blue for control flow, rose for literals and tags, green for strings. Operators sit back with the punctuation.
+A dark, calm Neovim colorscheme that leans into its name: yolk-yellow functions and scallion-green strings on a navy background inspired by [halcyon](https://github.com/bchiang7/halcyon-vscode). Text is a cool, quiet grey-blue, so the yolk marks only the names you scan for: every function and type. Declaration keywords (`import`, `const`, `fn`) sit back with the operators and punctuation, comments a tier below them. Beyond that there are very few hues: blue for control flow, rose for literals and tags, green for strings.
 
 ![preview](assets/preview.svg)
 
@@ -10,14 +10,13 @@ The preview is generated from the palette by `make preview`, so it never drifts 
 
 | Role | Color | Hex |
 | ------------------------------------------ | ----------- | --------- |
-| Functions (called or defined), types, headings | Yolk | `#ffc940` |
-| Declaration keywords, inline code, folders | Pale yolk | `#ffdf88` |
-| Control flow, attributes, escapes, list markers | Blue | `#7db6fe` |
+| Functions (called or defined), types, headings, folders | Yolk | `#ffc940` |
+| Control flow, attributes, escapes, list markers, links | Blue | `#7db6fe` |
 | Numbers, booleans, constants, `self`, tags | Rose | `#e58b97` |
-| Strings | Scallion | `#93d67b` |
+| Strings, Markdown inline code | Scallion | `#93d67b` |
 | Text: variables, parameters, fields, modules | Grey-blue | `#b5c0d3` |
-| Punctuation and operators | Muted | `#8590a2` |
-| Comments | Slate blue | `#7786a8` |
+| Declaration keywords, punctuation, operators | Muted | `#8590a2` |
+| Comments | Slate blue | `#5a6889` |
 | Background | Navy | `#0d111a` |
 | Current line | Band | `#182030` |
 | Line numbers | Gutter | `#3e4757` |
@@ -25,7 +24,7 @@ The preview is generated from the palette by `make preview`, so it never drifts 
 
 Variables, parameters and fields are plain text on declaration and on access. Diff backgrounds are tints at one OKLCH lightness and chroma in each accent's hue, and search backgrounds are blends. Both are computed at load time, so overriding a palette color carries through everywhere.
 
-A bright tier (`red_bright`, `green_bright`, `yellow_bright`, `blue_bright`, `purple_bright`, `cyan_bright`, `fg_bright`) lifts each accent 0.06 OKLCH lightness with its hue held. It fills ANSI slots 9 to 15 in `:terminal` and in the extras, so bold terminal text reads as the same color, only lit; `yellow_bright` is also the pale yolk of declaration keywords.
+A bright tier (`red_bright`, `green_bright`, `yellow_bright`, `blue_bright`, `purple_bright`, `cyan_bright`, `fg_bright`) lifts each accent 0.06 OKLCH lightness with its hue held. It fills ANSI slots 9 to 15 in `:terminal` and in the extras, so bold terminal text reads as the same color, only lit.
 
 ## Features
 
