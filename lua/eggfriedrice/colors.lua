@@ -19,37 +19,37 @@ function M.get(config)
 		-- Surfaces (the navy is fixed)
 		bg = "#0d111a",
 		bg_dark = "#080b13", -- floats, sidebars, statusline
-		bg_light = "#121721", -- cursorline, colorcolumn, raised bar blocks
-		fg = "#ccc5b7", -- rice cream: identifiers, prose (11:1)
-		fg_dark = "#a49e94", -- punctuation, same warm hue (7.1:1)
+		bg_light = "#182030", -- cursorline (a band that reads), colorcolumn, raised bar blocks
+		fg = "#b5c0d3", -- cool grey-blue: identifiers, prose; sits back so the warm accents read warm (10.3:1)
+		fg_dark = "#8590a2", -- punctuation and operators, same cool hue
 		fg_gutter = "#3e4757", -- decorative: whitespace, indent guides, scrollbar thumbs (2:1)
 		fg_gutter_ui = "#5b6577", -- readable gutter: line numbers, splits, inactive statusline (3.2:1)
 
-		-- Accents. Roles: yolk calls and definitions, orange declarations,
-		-- literals and JSX attributes, rose control flow and JSX tags, blue
-		-- types, green strings, cyan modules and the non-literal parts of
-		-- strings, purple the rare language oddity (this, decorators).
+		-- Accents. In code: one warm family for structure (yolk calls and
+		-- definitions, pale yolk declarations and types), blue control flow,
+		-- rose literals and tags, green strings. Orange, cyan and purple serve
+		-- the UI (modes, folders, diagnostics, ANSI) and stay out of code.
 		yellow = "#ffc940", -- yolk, fixed: calls and definitions, headings, cursor (12.3:1)
-		orange = "#f8a16b", -- declarations, literals, JSX attributes (9.3:1)
-		red = "#e58b97", -- rose: control flow, JSX tags (7.6:1)
+		orange = "#f8a16b", -- UI: modes, ANSI (9.3:1)
+		red = "#e58b97", -- rose: numbers, booleans, nil, constants, tags (7.6:1)
 		green = "#93d67b", -- strings (10.9:1)
-		cyan = "#65d9d9", -- modules, escapes, ${ } braces, inline code (11.2:1)
-		blue = "#7db6fe", -- types; info and git change (9:1)
-		purple = "#bb8eec", -- this/self, decorators, doc tags (7.4:1)
+		cyan = "#65d9d9", -- UI: hints, ANSI (11.2:1)
+		blue = "#7db6fe", -- control flow, attributes, escapes; info and git change (9:1)
+		purple = "#bb8eec", -- UI: modes, ANSI (7.4:1)
 
 		-- Bright tier: ANSI 9-15 in :terminal and the terminal extras.
 		-- Each accent lifted 0.06 OKLCH lightness with hue held (clipped
 		-- to the gamut), so bold terminal text reads as the same colour.
 		red_bright = "#fa9eaa",
 		green_bright = "#a6ea8e",
-		yellow_bright = "#ffdf88",
+		yellow_bright = "#ffdf88", -- pale yolk: declaration keywords and types in code (14.5:1)
 		blue_bright = "#9fc9ff",
 		purple_bright = "#cea2fe",
 		cyan_bright = "#7aeded",
-		fg_bright = "#ede7dc", -- bold markup, ANSI 15 (15.3:1)
+		fg_bright = "#dfe7f4", -- bold markup, ANSI 15
 
 		-- Semantic
-		comment = "#738698", -- cool slate in the cursive italic: recedes against warm text (5:1)
+		comment = "#7786a8", -- slate-blue cursive: the cool family one step down (5.2:1)
 		selection = "#22314e", -- Visual, references, the picker's current row (fg on it 7.6:1)
 		border = "#576173", -- float and popup edges, 3:1, not an accent
 
