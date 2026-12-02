@@ -4,137 +4,144 @@
 
 local M = {}
 
----Treesitter captures. Role map (One Dark Pro's roles on our palette,
----with yellow, the signature, taking their yellow, blue and orange):
----red = identifiers: variables, parameters, fields and properties on
----both declaration and access, object keys, tags, headings;
----purple = keywords, decorators, attributes, interpolation braces;
----yellow = functions, methods, macros, types, classes, constructors,
----namespaces, this/self, builtins, and literal values: numbers,
----booleans, constants, HTML/JSX attributes, bold markup;
----blue = operators; cyan = escapes, enum members, special strings;
----green = strings; fg_dark = punctuation.
----Orange is dormant and must not be referenced here.
+---Treesitter captures. Role map, about three colours to a line:
+---fg = names: variables, parameters, fields, properties, object keys, operators;
+---yellow = calls, and definitions in bold (functions, methods, types);
+---orange = declaration keywords (const, function, import, type, local),
+---literals (numbers, booleans, nil, constants) and JSX/HTML attributes;
+---red (rose) = control flow (if, for, return, throw, await, not, or) and tags;
+---blue = types; green = strings; cyan = modules and the non-literal parts of
+---strings (escapes, format verbs, ${ } braces); purple = this/self,
+---decorators, labels, doc-comment tags; fg_dark = punctuation.
 ---@param c table
 ---@param config eggfriedrice.Config
 ---@return table<string, vim.api.keyset.highlight>
 function M.get(c, config)
+	local definition = { fg = c.yellow, bold = true }
+	local declare = { fg = c.orange }
+	local control = { fg = c.red }
+
 	return {
-		-- Identifiers (One Dark Pro paints every plain identifier red)
-		["@variable"] = { fg = c.red },
-		["@variable.builtin"] = { fg = c.yellow }, -- this, self, super, console
-		["@variable.parameter"] = { fg = c.red },
-		["@variable.parameter.builtin"] = { fg = c.red },
-		["@variable.member"] = { fg = c.red }, -- field access and declarations
-		["@property"] = { fg = c.red }, -- object keys, struct fields, yaml/json/toml keys
+		-- Names are text
+		["@variable"] = { fg = c.fg },
+		["@variable.builtin"] = { fg = c.purple }, -- this, self, super
+		["@variable.parameter"] = { fg = c.fg },
+		["@variable.parameter.builtin"] = { fg = c.purple }, -- _, it, arguments
+		["@variable.member"] = { fg = c.fg },
+		["@property"] = { fg = c.fg }, -- object keys, struct fields, yaml/json/toml keys
 
-		-- Constants (Go const, Rust const, PY_UPPER, None, nil, iota)
-		["@constant"] = { fg = c.yellow },
-		["@constant.builtin"] = { fg = c.yellow },
-		["@constant.macro"] = { fg = c.yellow },
+		-- Literals and named literals
+		["@constant"] = { fg = c.orange },
+		["@constant.builtin"] = { fg = c.orange }, -- nil, null, None, iota
+		["@constant.macro"] = { fg = c.orange },
+		["@number"] = { fg = c.orange },
+		["@number.float"] = { fg = c.orange },
+		["@boolean"] = { fg = c.orange },
 
-		-- Modules (Go packages, Python modules, Lua string/table)
-		["@module"] = { fg = c.yellow },
-		["@module.builtin"] = { fg = c.yellow },
+		-- Modules (Go packages, Lua vim, Python modules, TS namespaces)
+		["@module"] = { fg = c.cyan },
+		["@module.builtin"] = { fg = c.cyan },
 
 		-- Labels (goto labels, loop labels, yaml anchors)
-		["@label"] = { fg = c.red },
+		["@label"] = { fg = c.purple },
 
-		-- Strings
+		-- Strings, and the parts of them that are not literal text
 		["@string"] = { fg = c.green },
 		["@string.documentation"] = { fg = c.green },
-		["@string.regexp"] = { fg = c.red },
+		["@string.regexp"] = { fg = c.cyan },
 		["@string.escape"] = { fg = c.cyan },
 		["@string.special"] = { fg = c.cyan },
-		["@string.special.symbol"] = { fg = c.red },
+		["@string.special.symbol"] = { fg = c.orange }, -- :symbols are literals
 		["@string.special.url"] = { fg = c.cyan, underline = true },
-
-		-- Characters
 		["@character"] = { fg = c.green },
-		["@character.special"] = { fg = c.purple }, -- wildcards, `_` placeholders
+		["@character.special"] = { fg = c.cyan }, -- wildcards, `_` placeholders
+		["@character.printf"] = { fg = c.cyan }, -- %q, %w, {}
 
-		-- Numbers & Booleans
-		["@number"] = { fg = c.yellow },
-		["@number.float"] = { fg = c.yellow },
-		["@boolean"] = { fg = c.yellow },
+		-- Types (usages); a type being declared is a definition
+		["@type"] = { fg = c.blue },
+		["@type.builtin"] = { fg = c.blue },
+		["@type.definition"] = definition,
 
-		-- Types (structs, traits, interfaces, classes, generics)
-		["@type"] = { fg = c.yellow },
-		["@type.builtin"] = { fg = c.yellow },
-		["@type.definition"] = { fg = c.yellow },
-
-		-- Attributes (Python/TS decorators, Rust #[derive] and lifetimes, Java @Override)
+		-- Attributes (decorators, #[derive], @Override)
 		["@attribute"] = { fg = c.purple },
 		["@attribute.builtin"] = { fg = c.purple },
 
-		-- Functions
-		["@function"] = { fg = c.yellow },
-		["@function.builtin"] = { fg = c.yellow }, -- print, len, require, pairs
+		-- Functions: calls in the yolk, definitions bold
+		["@function"] = definition,
+		["@function.method"] = definition,
 		["@function.call"] = { fg = c.yellow },
-		["@function.macro"] = { fg = c.yellow }, -- println!, vec!
-		["@function.method"] = { fg = c.yellow },
 		["@function.method.call"] = { fg = c.yellow },
+		["@function.builtin"] = { fg = c.yellow }, -- print, len, require, pairs
+		["@function.macro"] = { fg = c.yellow }, -- println!, vec!
 
-		-- Constructors (new Foo, Rust variants, Python classes)
-		["@constructor"] = { fg = c.yellow },
+		-- Constructors (new Foo, Rust variants); in JSX the component tags
+		["@constructor"] = { fg = c.blue },
+		["@constructor.tsx"] = { fg = c.red },
+		["@constructor.jsx"] = { fg = c.red },
+		["@constructor.lua"] = { fg = c.fg_dark }, -- the { } of a table constructor
 
-		-- Operators: blue, where One Dark Pro uses cyan
-		["@operator"] = { fg = c.blue },
+		["@operator"] = { fg = c.fg },
 
-		-- Keywords: all purple. Explicit subcaptures so runtime default
-		-- links (e.g. @keyword.operator -> Operator) cannot pull them
-		-- toward other roles.
-		["@keyword"] = { fg = c.purple },
-		["@keyword.coroutine"] = { fg = c.purple },
-		["@keyword.function"] = { fg = c.purple },
-		["@keyword.operator"] = { fg = c.purple }, -- and, or, not, in, new, instanceof
-		["@keyword.import"] = { fg = c.purple },
-		["@keyword.export"] = { fg = c.purple },
-		["@keyword.type"] = { fg = c.purple },
-		["@keyword.modifier"] = { fg = c.purple }, -- pub, mut, public, static, async
-		["@keyword.repeat"] = { fg = c.purple },
-		["@keyword.return"] = { fg = c.purple },
-		["@keyword.debug"] = { fg = c.purple },
-		["@keyword.exception"] = { fg = c.purple },
-		["@keyword.conditional"] = { fg = c.purple },
-		["@keyword.conditional.ternary"] = { fg = c.purple },
-		["@keyword.directive"] = { fg = c.purple },
-		["@keyword.directive.define"] = { fg = c.purple },
+		-- Keywords. Declarations orange, control flow rose. Every subcapture
+		-- is set, so runtime default links (@keyword.operator -> Operator)
+		-- cannot pull one toward another role. Lua's `end` and `then` follow
+		-- their construct: function end orange, if/for end rose.
+		["@keyword"] = declare, -- const, let, var, local, struct, enum
+		["@keyword.function"] = declare, -- function, func, fn, def
+		["@keyword.import"] = declare, -- import, export, from, as, package, use
+		["@keyword.export"] = declare,
+		["@keyword.type"] = declare, -- type, interface, struct, class
+		["@keyword.modifier"] = declare, -- pub, mut, static, async, readonly
+		["@keyword.directive"] = declare,
+		["@keyword.directive.define"] = declare,
+		["@keyword.conditional"] = control, -- if, else, switch, case, then
+		["@keyword.conditional.ternary"] = control,
+		["@keyword.repeat"] = control, -- for, while, break, continue
+		["@keyword.return"] = control,
+		["@keyword.exception"] = control, -- throw, try, catch
+		["@keyword.coroutine"] = control, -- await, yield, go, defer
+		["@keyword.operator"] = control, -- and, or, not, in, typeof, new
+		["@keyword.debug"] = control,
 
-		-- Punctuation: muted, except special (template ${}, f-string {},
-		-- shell $var, Rust #[attr]) which reads as an embedding marker.
+		-- Doc-comment tags in injected luadoc and jsdoc (@param, @return)
+		["@keyword.luadoc"] = { fg = c.purple },
+		["@keyword.jsdoc"] = { fg = c.purple },
+		["@keyword.return.luadoc"] = { fg = c.purple },
+
+		-- Punctuation recedes, except embedding braces (template ${ }, JSX
+		-- { }, f-string { }, shell $var)
 		["@punctuation.delimiter"] = { fg = c.fg_dark },
 		["@punctuation.bracket"] = { fg = c.fg_dark },
-		["@punctuation.special"] = { fg = c.purple },
+		["@punctuation.special"] = { fg = c.cyan },
 
 		-- Comments
 		["@comment"] = { fg = c.comment, italic = config.italic_comments },
 		["@comment.documentation"] = { fg = c.comment, italic = config.italic_comments },
-		["@comment.error"] = { fg = c.error },
-		["@comment.warning"] = { fg = c.warning },
+		["@comment.error"] = { fg = c.bg, bg = c.error, bold = true },
+		["@comment.warning"] = { fg = c.bg, bg = c.warning, bold = true },
 		["@comment.todo"] = { fg = c.bg, bg = c.yellow, bold = true },
-		["@comment.note"] = { fg = c.bg, bg = c.info },
+		["@comment.note"] = { fg = c.bg, bg = c.info, bold = true },
 
-		-- Markup (headings red, bold yellow, italic purple, list markers red)
-		["@markup.strong"] = { fg = c.yellow, bold = true },
-		["@markup.italic"] = { fg = c.purple, italic = true },
+		-- Markup: headings yolk, emphasis by weight and slant, code cyan
+		["@markup.strong"] = { fg = c.fg_bright, bold = true },
+		["@markup.italic"] = { fg = c.fg, italic = true },
 		["@markup.strikethrough"] = { strikethrough = true },
 		["@markup.underline"] = { underline = true },
-		["@markup.heading"] = { fg = c.red, bold = true },
-		["@markup.heading.1"] = { fg = c.red, bold = true },
-		["@markup.heading.2"] = { fg = c.red, bold = true },
-		["@markup.heading.3"] = { fg = c.red, bold = true },
-		["@markup.heading.4"] = { fg = c.red, bold = true },
-		["@markup.heading.5"] = { fg = c.red, bold = true },
-		["@markup.heading.6"] = { fg = c.red, bold = true },
+		["@markup.heading"] = { fg = c.yellow, bold = true },
+		["@markup.heading.1"] = { fg = c.yellow, bold = true },
+		["@markup.heading.2"] = { fg = c.yellow, bold = true },
+		["@markup.heading.3"] = { fg = c.yellow, bold = true },
+		["@markup.heading.4"] = { fg = c.yellow, bold = true },
+		["@markup.heading.5"] = { fg = c.yellow, bold = true },
+		["@markup.heading.6"] = { fg = c.yellow, bold = true },
 		["@markup.quote"] = { fg = c.comment, italic = true },
 		["@markup.math"] = { fg = c.cyan },
-		["@markup.link"] = { fg = c.purple },
-		["@markup.link.label"] = { fg = c.cyan },
-		["@markup.link.url"] = { fg = c.purple, underline = true },
-		["@markup.raw"] = { fg = c.green },
-		["@markup.raw.block"] = { fg = c.green },
-		["@markup.list"] = { fg = c.red },
+		["@markup.link"] = { fg = c.blue },
+		["@markup.link.label"] = { fg = c.blue, underline = true },
+		["@markup.link.url"] = { fg = c.comment, underline = true },
+		["@markup.raw"] = { fg = c.cyan },
+		["@markup.raw.block"] = { fg = c.fg },
+		["@markup.list"] = { fg = c.orange },
 		["@markup.list.checked"] = { fg = c.green },
 		["@markup.list.unchecked"] = { fg = c.fg_dark },
 
@@ -143,22 +150,21 @@ function M.get(c, config)
 		["@diff.minus"] = { fg = c.git_delete },
 		["@diff.delta"] = { fg = c.git_change },
 
-		-- Tags (HTML, JSX/TSX): names red, attributes yellow
+		-- Tags (HTML, JSX/TSX): rose names, orange attributes
 		["@tag"] = { fg = c.red },
 		["@tag.builtin"] = { fg = c.red },
-		["@tag.attribute"] = { fg = c.yellow },
+		["@tag.attribute"] = { fg = c.orange },
 		["@tag.delimiter"] = { fg = c.fg_dark },
 
-		-- CSS/SCSS, following One Dark Pro: property names are plain
-		-- text, class and id selectors share the attribute color, pseudo
-		-- classes/elements are cyan. Tag selectors stay
-		-- red via @tag and custom properties red via @variable.
+		-- CSS/SCSS: property names are text, class and id selectors take the
+		-- attribute orange, pseudo classes and elements are cyan; tag
+		-- selectors stay rose via @tag
 		["@property.css"] = { fg = c.fg },
 		["@property.scss"] = { fg = c.fg },
-		["@type.css"] = { fg = c.yellow },
-		["@type.scss"] = { fg = c.yellow },
-		["@constant.css"] = { fg = c.yellow },
-		["@constant.scss"] = { fg = c.yellow },
+		["@type.css"] = { fg = c.orange },
+		["@type.scss"] = { fg = c.orange },
+		["@constant.css"] = { fg = c.orange },
+		["@constant.scss"] = { fg = c.orange },
 		["@attribute.css"] = { fg = c.cyan },
 		["@attribute.scss"] = { fg = c.cyan },
 	}
