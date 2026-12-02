@@ -125,7 +125,7 @@ function M.roles(c)
 		{ "storage", { fg = "yellow_bright" } },
 		{ "decorator", { fg = "blue" } },
 		{ "function", { fg = "yellow" } },
-		{ "type", { fg = "yellow_bright" } },
+		{ "type", { fg = "yellow" } },
 		{ "module", { fg = "fg" } },
 		{ "constant", { fg = "red" } },
 		{ "number", { fg = "red" } },

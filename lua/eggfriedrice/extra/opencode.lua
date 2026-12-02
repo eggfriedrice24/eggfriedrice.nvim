@@ -57,7 +57,7 @@ function M.roles(c)
 		{ "syntaxVariable", "fg" },
 		{ "syntaxString", "green" },
 		{ "syntaxNumber", "red" },
-		{ "syntaxType", "yellow_bright" },
+		{ "syntaxType", "yellow" },
 		{ "syntaxOperator", "fg_dark" },
 		{ "syntaxPunctuation", "fg_dark" },
 	}
