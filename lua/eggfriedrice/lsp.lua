@@ -81,10 +81,10 @@ function M.get(c, config)
 		["@lsp.typemod.function.defaultLibrary"] = { fg = c.yellow }, -- len, append, require
 		["@lsp.typemod.method.defaultLibrary"] = { fg = c.yellow },
 
-		-- Semantic tokens: keywords. Servers send few; the ones they do send
-		-- are mostly declarations and modifiers (jdtls public, static)
-		["@lsp.type.keyword"] = { fg = c.yellow_bright },
-		["@lsp.type.modifier"] = { fg = c.yellow_bright },
+		-- Semantic tokens: keywords stay with treesitter, which tells control flow
+		-- from declarations; rust-analyzer sends every keyword (loop, match too)
+		["@lsp.type.keyword"] = {},
+		["@lsp.type.modifier"] = {},
 
 		-- Semantic tokens: this/self are literals (rose); annotations, lifetimes
 		-- and labels go with control flow (blue)
