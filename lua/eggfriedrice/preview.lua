@@ -89,7 +89,7 @@ local function roles(c)
 	return {
 		-- code, matching lua/eggfriedrice/treesitter.lua
 		text = { fill = c.fg },
-		keyword = { fill = c.yellow_bright }, -- declarations
+		keyword = { fill = c.fg_dark }, -- declarations
 		control = { fill = c.blue },
 		fn = { fill = c.yellow },
 		type = { fill = c.yellow },
@@ -115,7 +115,7 @@ local function roles(c)
 		opt = { fill = c.fg },
 		muted = { fill = c.fg_dark },
 		subtle = { fill = c.comment },
-		folder = { fill = c.yellow_bright, bold = true },
+		folder = { fill = c.yellow, bold = true },
 		exec = { fill = c.green },
 		link = { fill = c.cyan },
 		write = { fill = c.yellow },

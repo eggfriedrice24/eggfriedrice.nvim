@@ -6,7 +6,7 @@ colourful: true
 
 filekinds:
   normal: {foreground: "#b5c0d3"}
-  directory: {foreground: "#ffdf88", is_bold: true}
+  directory: {foreground: "#ffc940", is_bold: true}
   symlink: {foreground: "#65d9d9"}
   pipe: {foreground: "#8590a2"}
   block_device: {foreground: "#f8a16b"}
@@ -24,22 +24,22 @@ perms:
   group_read: {foreground: "#8590a2"}
   group_write: {foreground: "#ffc940"}
   group_execute: {foreground: "#93d67b"}
-  other_read: {foreground: "#7786a8"}
+  other_read: {foreground: "#5a6889"}
   other_write: {foreground: "#ffc940"}
   other_execute: {foreground: "#93d67b"}
   special_user_file: {foreground: "#bb8eec"}
   special_other: {foreground: "#5b6577"}
-  attribute: {foreground: "#7786a8"}
+  attribute: {foreground: "#5a6889"}
 
 size:
-  major: {foreground: "#7786a8"}
+  major: {foreground: "#5a6889"}
   minor: {foreground: "#65d9d9"}
   number_byte: {foreground: "#b5c0d3"}
   number_kilo: {foreground: "#b5c0d3"}
   number_mega: {foreground: "#7db6fe"}
   number_giga: {foreground: "#bb8eec"}
   number_huge: {foreground: "#bb8eec"}
-  unit_byte: {foreground: "#7786a8"}
+  unit_byte: {foreground: "#5a6889"}
   unit_kilo: {foreground: "#7db6fe"}
   unit_mega: {foreground: "#bb8eec"}
   unit_giga: {foreground: "#bb8eec"}
@@ -50,7 +50,7 @@ users:
   user_root: {foreground: "#e58b97"}
   user_other: {foreground: "#bb8eec"}
   group_yours: {foreground: "#8590a2"}
-  group_other: {foreground: "#7786a8"}
+  group_other: {foreground: "#5a6889"}
   group_root: {foreground: "#e58b97"}
 
 links:
@@ -63,7 +63,7 @@ git:
   deleted: {foreground: "#e58b97"}
   renamed: {foreground: "#65d9d9"}
   typechange: {foreground: "#bb8eec"}
-  ignored: {foreground: "#7786a8"}
+  ignored: {foreground: "#5a6889"}
   conflicted: {foreground: "#fa9eaa"}
 
 git_repo:
@@ -73,7 +73,7 @@ git_repo:
   git_dirty: {foreground: "#ffc940"}
 
 security_context:
-  colon: {foreground: "#7786a8"}
+  colon: {foreground: "#5a6889"}
   user: {foreground: "#8590a2"}
   role: {foreground: "#bb8eec"}
   typ: {foreground: "#5b6577"}
@@ -87,15 +87,15 @@ file_type:
   crypto: {foreground: "#5b6577"}
   document: {foreground: "#b5c0d3"}
   compressed: {foreground: "#bb8eec"}
-  temp: {foreground: "#7786a8"}
+  temp: {foreground: "#5a6889"}
   compiled: {foreground: "#7db6fe"}
   build: {foreground: "#5b6577"}
   source: {foreground: "#7db6fe"}
 
 punctuation: {foreground: "#8590a2"}
-date: {foreground: "#7786a8"}
-inode: {foreground: "#7786a8"}
-blocks: {foreground: "#7786a8"}
+date: {foreground: "#5a6889"}
+inode: {foreground: "#5a6889"}
+blocks: {foreground: "#5a6889"}
 header: {foreground: "#dfe7f4", is_bold: true}
 octal: {foreground: "#65d9d9"}
 flags: {foreground: "#bb8eec"}

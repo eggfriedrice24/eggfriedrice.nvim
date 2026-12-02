@@ -10,13 +10,13 @@
 <rect fill="#0d111a" height="36" width="74.8" x="100" y="24"/>
 <rect fill="#ffc940" height="2" width="74.8" x="100" y="25"/>
 <text fill="#b5c0d3" x="114" y="47">app.ts</text>
-<text fill="#7786a8" x="188.8" y="47">main.go</text>
+<text fill="#5a6889" x="188.8" y="47">main.go</text>
 <text fill="#5b6577" text-anchor="end" x="56" y="87">1</text>
-<rect fill="#423922" height="21" rx="2" width="39" x="142.2" y="72"/><text x="72" xml:space="preserve" y="87"><tspan fill="#ffdf88">import</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#8590a2">{</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#ffc940">serve</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#8590a2">}</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#ffdf88">from</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#93d67b">"./http"</tspan></text>
+<rect fill="#423922" height="21" rx="2" width="39" x="142.2" y="72"/><text x="72" xml:space="preserve" y="87"><tspan fill="#8590a2">import</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#8590a2">{</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#ffc940">serve</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#8590a2">}</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#8590a2">from</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#93d67b">"./http"</tspan></text>
 <text fill="#5b6577" text-anchor="end" x="56" y="108">2</text>
-<text x="72" xml:space="preserve" y="108"><tspan fill="#7786a8" font-style="italic">// retry until the api answers</tspan></text>
+<text x="72" xml:space="preserve" y="108"><tspan fill="#5a6889" font-style="italic">// retry until the api answers</tspan></text>
 <text fill="#5b6577" text-anchor="end" x="56" y="129">3</text>
-<text x="72" xml:space="preserve" y="129"><tspan fill="#ffdf88">interface</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#ffc940">Config</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#8590a2">{</tspan></text>
+<text x="72" xml:space="preserve" y="129"><tspan fill="#8590a2">interface</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#ffc940">Config</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#8590a2">{</tspan></text>
 <text fill="#5b6577" text-anchor="end" x="56" y="150">4</text>
 <text x="72" xml:space="preserve" y="150"><tspan fill="#b5c0d3">  </tspan><tspan fill="#b5c0d3">host</tspan><tspan fill="#8590a2">:</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#ffc940">string</tspan></text>
 <text fill="#5b6577" text-anchor="end" x="56" y="171">5</text>
@@ -26,24 +26,24 @@
 <text fill="#5b6577" text-anchor="end" x="56" y="213">7</text>
 <text x="72" xml:space="preserve" y="213"><tspan fill="#8590a2">}</tspan></text>
 <text fill="#5b6577" text-anchor="end" x="56" y="234">8</text>
-<text x="72" xml:space="preserve" y="234"><tspan fill="#ffdf88">const</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#e58b97">MAX_RETRIES</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#8590a2">=</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#e58b97">3</tspan></text>
+<text x="72" xml:space="preserve" y="234"><tspan fill="#8590a2">const</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#e58b97">MAX_RETRIES</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#8590a2">=</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#e58b97">3</tspan></text>
 <text fill="#5b6577" text-anchor="end" x="56" y="255">9</text>
-<text x="72" xml:space="preserve" y="255"><tspan fill="#ffdf88">export</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#ffdf88">const</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#ffc940">boot</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#8590a2">=</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#ffdf88">async</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#8590a2">(</tspan><tspan fill="#b5c0d3">cfg</tspan><tspan fill="#8590a2">:</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#ffc940">Config</tspan><tspan fill="#8590a2">)</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#8590a2">=&gt;</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#8590a2">{</tspan></text>
+<text x="72" xml:space="preserve" y="255"><tspan fill="#8590a2">export</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#8590a2">const</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#ffc940">boot</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#8590a2">=</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#8590a2">async</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#8590a2">(</tspan><tspan fill="#b5c0d3">cfg</tspan><tspan fill="#8590a2">:</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#ffc940">Config</tspan><tspan fill="#8590a2">)</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#8590a2">=&gt;</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#8590a2">{</tspan></text>
 <rect fill="#182030" height="21" width="576" x="24" y="261"/>
 <text fill="#ffc940" font-weight="bold" text-anchor="end" x="56" y="276">10</text>
-<text x="72" xml:space="preserve" y="276"><tspan fill="#b5c0d3">  </tspan><tspan fill="#ffdf88">const</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#b5c0d3">url</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#8590a2">=</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#93d67b">`https://</tspan><tspan fill="#7db6fe">${</tspan><tspan fill="#b5c0d3">cfg</tspan><tspan fill="#8590a2">.</tspan><tspan fill="#b5c0d3">host</tspan><tspan fill="#7db6fe">}</tspan><tspan fill="#93d67b">:</tspan><tspan fill="#7db6fe">${</tspan><tspan fill="#b5c0d3">cfg</tspan><tspan fill="#8590a2">.</tspan><tspan fill="#b5c0d3">port</tspan><tspan fill="#7db6fe">}</tspan><tspan fill="#93d67b">`</tspan></text>
+<text x="72" xml:space="preserve" y="276"><tspan fill="#b5c0d3">  </tspan><tspan fill="#8590a2">const</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#b5c0d3">url</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#8590a2">=</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#93d67b">`https://</tspan><tspan fill="#7db6fe">${</tspan><tspan fill="#b5c0d3">cfg</tspan><tspan fill="#8590a2">.</tspan><tspan fill="#b5c0d3">host</tspan><tspan fill="#7db6fe">}</tspan><tspan fill="#93d67b">:</tspan><tspan fill="#7db6fe">${</tspan><tspan fill="#b5c0d3">cfg</tspan><tspan fill="#8590a2">.</tspan><tspan fill="#b5c0d3">port</tspan><tspan fill="#7db6fe">}</tspan><tspan fill="#93d67b">`</tspan></text>
 <text fill="#5b6577" text-anchor="end" x="56" y="297">11</text>
 <rect fill="#c19832" height="21" rx="2" width="39" x="142.2" y="282"/><text x="72" xml:space="preserve" y="297"><tspan fill="#b5c0d3">  </tspan><tspan fill="#7db6fe">return</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#0d111a" font-weight="bold">serve</tspan><tspan fill="#8590a2">(</tspan><tspan fill="#b5c0d3">url</tspan><tspan fill="#8590a2">,</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#8590a2">{</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#b5c0d3">retries</tspan><tspan fill="#8590a2">:</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#e58b97">MAX_RETRIES</tspan><tspan fill="#8590a2">,</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#b5c0d3">tls</tspan><tspan fill="#8590a2">:</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#e58b97">true</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#8590a2">})</tspan></text>
 <text fill="#5b6577" text-anchor="end" x="56" y="318">12</text>
 <text x="72" xml:space="preserve" y="318"><tspan fill="#8590a2">}</tspan></text>
 <line stroke="#5b6577" x1="600.5" x2="600.5" y1="60" y2="336"/>
 <text fill="#5b6577" text-anchor="end" x="633" y="87">1</text>
-<text x="649" xml:space="preserve" y="87"><tspan fill="#ffdf88">package</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#b5c0d3">main</tspan></text>
+<text x="649" xml:space="preserve" y="87"><tspan fill="#8590a2">package</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#b5c0d3">main</tspan></text>
 <text fill="#5b6577" text-anchor="end" x="633" y="108">2</text>
 <text fill="#5b6577" text-anchor="end" x="633" y="129">3</text>
-<text x="649" xml:space="preserve" y="129"><tspan fill="#7786a8" font-style="italic">// Server owns one listener</tspan></text>
+<text x="649" xml:space="preserve" y="129"><tspan fill="#5a6889" font-style="italic">// Server owns one listener</tspan></text>
 <text fill="#5b6577" text-anchor="end" x="633" y="150">4</text>
-<text x="649" xml:space="preserve" y="150"><tspan fill="#ffdf88">type</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#ffc940">Server</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#ffdf88">struct</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#8590a2">{</tspan></text>
+<text x="649" xml:space="preserve" y="150"><tspan fill="#8590a2">type</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#ffc940">Server</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#8590a2">struct</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#8590a2">{</tspan></text>
 <text fill="#5b6577" text-anchor="end" x="633" y="171">5</text>
 <text x="649" xml:space="preserve" y="171"><tspan fill="#b5c0d3">    </tspan><tspan fill="#b5c0d3">Addr</tspan><tspan fill="#b5c0d3">    </tspan><tspan fill="#ffc940">string</tspan></text>
 <text fill="#5b6577" text-anchor="end" x="633" y="192">6</text>
@@ -52,7 +52,7 @@
 <text x="649" xml:space="preserve" y="213"><tspan fill="#8590a2">}</tspan></text>
 <text fill="#5b6577" text-anchor="end" x="633" y="234">8</text>
 <text fill="#5b6577" text-anchor="end" x="633" y="255">9</text>
-<text x="649" xml:space="preserve" y="255"><tspan fill="#ffdf88">func</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#8590a2">(</tspan><tspan fill="#b5c0d3">s</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#8590a2">*</tspan><tspan fill="#ffc940">Server</tspan><tspan fill="#8590a2">)</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#ffc940">Start</tspan><tspan fill="#8590a2">()</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#ffc940">error</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#8590a2">{</tspan></text>
+<text x="649" xml:space="preserve" y="255"><tspan fill="#8590a2">func</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#8590a2">(</tspan><tspan fill="#b5c0d3">s</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#8590a2">*</tspan><tspan fill="#ffc940">Server</tspan><tspan fill="#8590a2">)</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#ffc940">Start</tspan><tspan fill="#8590a2">()</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#ffc940">error</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#8590a2">{</tspan></text>
 <text fill="#5b6577" text-anchor="end" x="633" y="276">10</text>
 <text x="649" xml:space="preserve" y="276"><tspan fill="#b5c0d3">    </tspan><tspan fill="#b5c0d3">log</tspan><tspan fill="#8590a2">.</tspan><tspan fill="#ffc940">Printf</tspan><tspan fill="#8590a2">(</tspan><tspan fill="#93d67b">"listening on %s</tspan><tspan fill="#7db6fe">\n</tspan><tspan fill="#93d67b">"</tspan><tspan fill="#8590a2">,</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#b5c0d3">s</tspan><tspan fill="#8590a2">.</tspan><tspan fill="#b5c0d3">Addr</tspan><tspan fill="#8590a2">)</tspan></text>
 <text fill="#5b6577" text-anchor="end" x="633" y="297">11</text>
@@ -77,13 +77,13 @@
 <circle cx="42" cy="396" fill="#e58b97" r="5"/>
 <circle cx="60" cy="396" fill="#ffc940" r="5"/>
 <circle cx="78" cy="396" fill="#93d67b" r="5"/>
-<text fill="#7786a8" text-anchor="middle" x="600" y="401">tmux</text>
+<text fill="#5a6889" text-anchor="middle" x="600" y="401">tmux</text>
 <text x="36" xml:space="preserve" y="441"><tspan fill="#ffc940" font-weight="bold">~/p/eggfriedrice.nvim</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#bb8eec">[master]</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#65d9d9">[!]</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#65d9d9" font-weight="bold">❯</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#ffc940">eza</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#b5c0d3">-l</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#b5c0d3">--no-time</tspan></text>
-<text x="36" xml:space="preserve" y="462"><tspan fill="#8590a2">.</tspan><tspan fill="#b5c0d3">r</tspan><tspan fill="#ffc940">w</tspan><tspan fill="#93d67b">x</tspan><tspan fill="#8590a2">r</tspan><tspan fill="#8590a2">-</tspan><tspan fill="#93d67b">x</tspan><tspan fill="#7786a8">r</tspan><tspan fill="#8590a2">-</tspan><tspan fill="#93d67b">x</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#b5c0d3"> 1.1</tspan><tspan fill="#7db6fe">k</tspan><tspan fill="#b5c0d3"> egg </tspan><tspan fill="#93d67b">build.sh</tspan></text>
-<text x="36" xml:space="preserve" y="483"><tspan fill="#ffdf88" font-weight="bold">d</tspan><tspan fill="#b5c0d3">r</tspan><tspan fill="#ffc940">w</tspan><tspan fill="#93d67b">x</tspan><tspan fill="#8590a2">r</tspan><tspan fill="#8590a2">-</tspan><tspan fill="#93d67b">x</tspan><tspan fill="#7786a8">r</tspan><tspan fill="#8590a2">-</tspan><tspan fill="#93d67b">x</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#8590a2">    -</tspan><tspan fill="#b5c0d3"> egg </tspan><tspan fill="#ffdf88" font-weight="bold">extras</tspan></text>
-<text x="36" xml:space="preserve" y="504"><tspan fill="#ffdf88" font-weight="bold">d</tspan><tspan fill="#b5c0d3">r</tspan><tspan fill="#ffc940">w</tspan><tspan fill="#93d67b">x</tspan><tspan fill="#8590a2">r</tspan><tspan fill="#8590a2">-</tspan><tspan fill="#93d67b">x</tspan><tspan fill="#7786a8">r</tspan><tspan fill="#8590a2">-</tspan><tspan fill="#93d67b">x</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#8590a2">    -</tspan><tspan fill="#b5c0d3"> egg </tspan><tspan fill="#ffdf88" font-weight="bold">lua</tspan></text>
-<text x="36" xml:space="preserve" y="525"><tspan fill="#8590a2">.</tspan><tspan fill="#b5c0d3">r</tspan><tspan fill="#ffc940">w</tspan><tspan fill="#8590a2">-</tspan><tspan fill="#8590a2">r</tspan><tspan fill="#8590a2">-</tspan><tspan fill="#8590a2">-</tspan><tspan fill="#7786a8">r</tspan><tspan fill="#8590a2">-</tspan><tspan fill="#8590a2">-</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#b5c0d3">  371</tspan><tspan fill="#b5c0d3"> egg </tspan><tspan fill="#b5c0d3">Makefile</tspan></text>
-<text x="36" xml:space="preserve" y="546"><tspan fill="#65d9d9">l</tspan><tspan fill="#b5c0d3">r</tspan><tspan fill="#ffc940">w</tspan><tspan fill="#93d67b">x</tspan><tspan fill="#8590a2">r</tspan><tspan fill="#ffc940">w</tspan><tspan fill="#93d67b">x</tspan><tspan fill="#7786a8">r</tspan><tspan fill="#ffc940">w</tspan><tspan fill="#93d67b">x</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#8590a2">    -</tspan><tspan fill="#b5c0d3"> egg </tspan><tspan fill="#65d9d9">theme.yml</tspan><tspan fill="#8590a2"> -&gt; </tspan><tspan fill="#65d9d9">extras/eza/eggfriedrice.yml</tspan></text>
+<text x="36" xml:space="preserve" y="462"><tspan fill="#8590a2">.</tspan><tspan fill="#b5c0d3">r</tspan><tspan fill="#ffc940">w</tspan><tspan fill="#93d67b">x</tspan><tspan fill="#8590a2">r</tspan><tspan fill="#8590a2">-</tspan><tspan fill="#93d67b">x</tspan><tspan fill="#5a6889">r</tspan><tspan fill="#8590a2">-</tspan><tspan fill="#93d67b">x</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#b5c0d3"> 1.1</tspan><tspan fill="#7db6fe">k</tspan><tspan fill="#b5c0d3"> egg </tspan><tspan fill="#93d67b">build.sh</tspan></text>
+<text x="36" xml:space="preserve" y="483"><tspan fill="#ffc940" font-weight="bold">d</tspan><tspan fill="#b5c0d3">r</tspan><tspan fill="#ffc940">w</tspan><tspan fill="#93d67b">x</tspan><tspan fill="#8590a2">r</tspan><tspan fill="#8590a2">-</tspan><tspan fill="#93d67b">x</tspan><tspan fill="#5a6889">r</tspan><tspan fill="#8590a2">-</tspan><tspan fill="#93d67b">x</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#8590a2">    -</tspan><tspan fill="#b5c0d3"> egg </tspan><tspan fill="#ffc940" font-weight="bold">extras</tspan></text>
+<text x="36" xml:space="preserve" y="504"><tspan fill="#ffc940" font-weight="bold">d</tspan><tspan fill="#b5c0d3">r</tspan><tspan fill="#ffc940">w</tspan><tspan fill="#93d67b">x</tspan><tspan fill="#8590a2">r</tspan><tspan fill="#8590a2">-</tspan><tspan fill="#93d67b">x</tspan><tspan fill="#5a6889">r</tspan><tspan fill="#8590a2">-</tspan><tspan fill="#93d67b">x</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#8590a2">    -</tspan><tspan fill="#b5c0d3"> egg </tspan><tspan fill="#ffc940" font-weight="bold">lua</tspan></text>
+<text x="36" xml:space="preserve" y="525"><tspan fill="#8590a2">.</tspan><tspan fill="#b5c0d3">r</tspan><tspan fill="#ffc940">w</tspan><tspan fill="#8590a2">-</tspan><tspan fill="#8590a2">r</tspan><tspan fill="#8590a2">-</tspan><tspan fill="#8590a2">-</tspan><tspan fill="#5a6889">r</tspan><tspan fill="#8590a2">-</tspan><tspan fill="#8590a2">-</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#b5c0d3">  371</tspan><tspan fill="#b5c0d3"> egg </tspan><tspan fill="#b5c0d3">Makefile</tspan></text>
+<text x="36" xml:space="preserve" y="546"><tspan fill="#65d9d9">l</tspan><tspan fill="#b5c0d3">r</tspan><tspan fill="#ffc940">w</tspan><tspan fill="#93d67b">x</tspan><tspan fill="#8590a2">r</tspan><tspan fill="#ffc940">w</tspan><tspan fill="#93d67b">x</tspan><tspan fill="#5a6889">r</tspan><tspan fill="#ffc940">w</tspan><tspan fill="#93d67b">x</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#8590a2">    -</tspan><tspan fill="#b5c0d3"> egg </tspan><tspan fill="#65d9d9">theme.yml</tspan><tspan fill="#8590a2"> -&gt; </tspan><tspan fill="#65d9d9">extras/eza/eggfriedrice.yml</tspan></text>
 <rect fill="#ffc940" height="21" rx="2" width="7.8" x="324.6" y="573"/><text x="36" xml:space="preserve" y="588"><tspan fill="#ffc940" font-weight="bold">~/p/eggfriedrice.nvim</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#bb8eec">[master]</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#65d9d9">[!]</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#65d9d9" font-weight="bold">❯</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#b5c0d3"> </tspan></text>
 <line stroke="#576173" x1="600.5" x2="600.5" y1="414" y2="659"/>
 <text x="613" xml:space="preserve" y="441"><tspan fill="#ffc940" font-weight="bold">~/p/eggfriedrice.nvim</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#bb8eec">[master]</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#65d9d9">[!]</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#65d9d9" font-weight="bold">❯</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#ffc940">git</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#b5c0d3">diff</tspan></text>
@@ -93,7 +93,7 @@
 <text x="613" xml:space="preserve" y="504"><tspan fill="#e58b97">-const MAX_RETRIES = 5</tspan></text>
 <rect fill="#23361d" height="21" width="575" x="601" y="510"/>
 <text x="613" xml:space="preserve" y="525"><tspan fill="#93d67b">+const MAX_RETRIES = 3</tspan></text>
-<text fill="#7786a8" font-size="10" x="612" y="562">normal</text>
+<text fill="#5a6889" font-size="10" x="612" y="562">normal</text>
 <rect fill="#182030" height="30" rx="5" stroke="#3e4757" width="30" x="672" y="543"/>
 <text fill="#5b6577" font-size="10" text-anchor="middle" x="687" y="585">0</text>
 <rect fill="#e58b97" height="30" rx="5" stroke="#3e4757" width="30" x="710" y="543"/>
@@ -110,8 +110,8 @@
 <text fill="#5b6577" font-size="10" text-anchor="middle" x="915" y="585">6</text>
 <rect fill="#b5c0d3" height="30" rx="5" stroke="#3e4757" width="30" x="938" y="543"/>
 <text fill="#5b6577" font-size="10" text-anchor="middle" x="953" y="585">7</text>
-<text fill="#7786a8" font-size="10" x="612" y="614">bright</text>
-<rect fill="#7786a8" height="30" rx="5" stroke="#3e4757" width="30" x="672" y="595"/>
+<text fill="#5a6889" font-size="10" x="612" y="614">bright</text>
+<rect fill="#5a6889" height="30" rx="5" stroke="#3e4757" width="30" x="672" y="595"/>
 <text fill="#5b6577" font-size="10" text-anchor="middle" x="687" y="637">8</text>
 <rect fill="#fa9eaa" height="30" rx="5" stroke="#3e4757" width="30" x="710" y="595"/>
 <text fill="#5b6577" font-size="10" text-anchor="middle" x="725" y="637">9</text>
@@ -132,79 +132,79 @@
 <text fill="#0d111a" font-weight="bold" x="24" xml:space="preserve" y="674"> eggfriedrice </text>
 <rect fill="#0d111a" height="22" width="62.4" x="133.2" y="659"/>
 <text fill="#b5c0d3" font-weight="bold" x="133.2" xml:space="preserve" y="674"> 1:zsh* </text>
-<text fill="#7786a8" x="195.6" xml:space="preserve" y="674"> 2:nvim </text>
-<text fill="#7786a8" x="1129.2" xml:space="preserve" y="674"> rice </text></g>
+<text fill="#5a6889" x="195.6" xml:space="preserve" y="674"> 2:nvim </text>
+<text fill="#5a6889" x="1129.2" xml:space="preserve" y="674"> rice </text></g>
 <rect fill="none" height="302" rx="10" stroke="#3e4757" width="1151" x="24.5" y="378.5"/>
-<text fill="#7786a8" font-size="10" text-anchor="middle" x="72" y="711">bg_dark</text>
+<text fill="#5a6889" font-size="10" text-anchor="middle" x="72" y="711">bg_dark</text>
 <rect fill="#080b13" height="30" rx="5" stroke="#3e4757" width="30" x="57" y="716"/>
-<text fill="#7786a8" font-size="10" text-anchor="middle" x="72" y="761">#080b13</text>
-<text fill="#7786a8" font-size="10" text-anchor="middle" x="168" y="711">bg</text>
+<text fill="#5a6889" font-size="10" text-anchor="middle" x="72" y="761">#080b13</text>
+<text fill="#5a6889" font-size="10" text-anchor="middle" x="168" y="711">bg</text>
 <rect fill="#0d111a" height="30" rx="5" stroke="#3e4757" width="30" x="153" y="716"/>
-<text fill="#7786a8" font-size="10" text-anchor="middle" x="168" y="761">#0d111a</text>
-<text fill="#7786a8" font-size="10" text-anchor="middle" x="264" y="711">bg_light</text>
+<text fill="#5a6889" font-size="10" text-anchor="middle" x="168" y="761">#0d111a</text>
+<text fill="#5a6889" font-size="10" text-anchor="middle" x="264" y="711">bg_light</text>
 <rect fill="#182030" height="30" rx="5" stroke="#3e4757" width="30" x="249" y="716"/>
-<text fill="#7786a8" font-size="10" text-anchor="middle" x="264" y="761">#182030</text>
-<text fill="#7786a8" font-size="10" text-anchor="middle" x="360" y="711">selection</text>
+<text fill="#5a6889" font-size="10" text-anchor="middle" x="264" y="761">#182030</text>
+<text fill="#5a6889" font-size="10" text-anchor="middle" x="360" y="711">selection</text>
 <rect fill="#22314e" height="30" rx="5" stroke="#3e4757" width="30" x="345" y="716"/>
-<text fill="#7786a8" font-size="10" text-anchor="middle" x="360" y="761">#22314e</text>
-<text fill="#7786a8" font-size="10" text-anchor="middle" x="456" y="711">fg_gutter</text>
+<text fill="#5a6889" font-size="10" text-anchor="middle" x="360" y="761">#22314e</text>
+<text fill="#5a6889" font-size="10" text-anchor="middle" x="456" y="711">fg_gutter</text>
 <rect fill="#3e4757" height="30" rx="5" stroke="#3e4757" width="30" x="441" y="716"/>
-<text fill="#7786a8" font-size="10" text-anchor="middle" x="456" y="761">#3e4757</text>
-<text fill="#7786a8" font-size="10" text-anchor="middle" x="552" y="711">fg_gutter_ui</text>
+<text fill="#5a6889" font-size="10" text-anchor="middle" x="456" y="761">#3e4757</text>
+<text fill="#5a6889" font-size="10" text-anchor="middle" x="552" y="711">fg_gutter_ui</text>
 <rect fill="#5b6577" height="30" rx="5" stroke="#3e4757" width="30" x="537" y="716"/>
-<text fill="#7786a8" font-size="10" text-anchor="middle" x="552" y="761">#5b6577</text>
-<text fill="#7786a8" font-size="10" text-anchor="middle" x="648" y="711">border</text>
+<text fill="#5a6889" font-size="10" text-anchor="middle" x="552" y="761">#5b6577</text>
+<text fill="#5a6889" font-size="10" text-anchor="middle" x="648" y="711">border</text>
 <rect fill="#576173" height="30" rx="5" stroke="#3e4757" width="30" x="633" y="716"/>
-<text fill="#7786a8" font-size="10" text-anchor="middle" x="648" y="761">#576173</text>
-<text fill="#7786a8" font-size="10" text-anchor="middle" x="744" y="711">fg</text>
+<text fill="#5a6889" font-size="10" text-anchor="middle" x="648" y="761">#576173</text>
+<text fill="#5a6889" font-size="10" text-anchor="middle" x="744" y="711">fg</text>
 <rect fill="#b5c0d3" height="30" rx="5" stroke="#3e4757" width="30" x="729" y="716"/>
-<text fill="#7786a8" font-size="10" text-anchor="middle" x="744" y="761">#b5c0d3</text>
-<text fill="#7786a8" font-size="10" text-anchor="middle" x="840" y="711">fg_dark</text>
+<text fill="#5a6889" font-size="10" text-anchor="middle" x="744" y="761">#b5c0d3</text>
+<text fill="#5a6889" font-size="10" text-anchor="middle" x="840" y="711">fg_dark</text>
 <rect fill="#8590a2" height="30" rx="5" stroke="#3e4757" width="30" x="825" y="716"/>
-<text fill="#7786a8" font-size="10" text-anchor="middle" x="840" y="761">#8590a2</text>
-<text fill="#7786a8" font-size="10" text-anchor="middle" x="936" y="711">fg_bright</text>
+<text fill="#5a6889" font-size="10" text-anchor="middle" x="840" y="761">#8590a2</text>
+<text fill="#5a6889" font-size="10" text-anchor="middle" x="936" y="711">fg_bright</text>
 <rect fill="#dfe7f4" height="30" rx="5" stroke="#3e4757" width="30" x="921" y="716"/>
-<text fill="#7786a8" font-size="10" text-anchor="middle" x="936" y="761">#dfe7f4</text>
-<text fill="#7786a8" font-size="10" text-anchor="middle" x="1032" y="711">comment</text>
-<rect fill="#7786a8" height="30" rx="5" stroke="#3e4757" width="30" x="1017" y="716"/>
-<text fill="#7786a8" font-size="10" text-anchor="middle" x="1032" y="761">#7786a8</text>
-<text fill="#7786a8" font-size="10" text-anchor="middle" x="1128" y="711">yellow</text>
+<text fill="#5a6889" font-size="10" text-anchor="middle" x="936" y="761">#dfe7f4</text>
+<text fill="#5a6889" font-size="10" text-anchor="middle" x="1032" y="711">comment</text>
+<rect fill="#5a6889" height="30" rx="5" stroke="#3e4757" width="30" x="1017" y="716"/>
+<text fill="#5a6889" font-size="10" text-anchor="middle" x="1032" y="761">#5a6889</text>
+<text fill="#5a6889" font-size="10" text-anchor="middle" x="1128" y="711">yellow</text>
 <rect fill="#ffc940" height="30" rx="5" stroke="#3e4757" width="30" x="1113" y="716"/>
-<text fill="#7786a8" font-size="10" text-anchor="middle" x="1128" y="761">#ffc940</text>
-<text fill="#7786a8" font-size="10" text-anchor="middle" x="72" y="783">orange</text>
+<text fill="#5a6889" font-size="10" text-anchor="middle" x="1128" y="761">#ffc940</text>
+<text fill="#5a6889" font-size="10" text-anchor="middle" x="72" y="783">orange</text>
 <rect fill="#f8a16b" height="30" rx="5" stroke="#3e4757" width="30" x="57" y="788"/>
-<text fill="#7786a8" font-size="10" text-anchor="middle" x="72" y="833">#f8a16b</text>
-<text fill="#7786a8" font-size="10" text-anchor="middle" x="168" y="783">green</text>
+<text fill="#5a6889" font-size="10" text-anchor="middle" x="72" y="833">#f8a16b</text>
+<text fill="#5a6889" font-size="10" text-anchor="middle" x="168" y="783">green</text>
 <rect fill="#93d67b" height="30" rx="5" stroke="#3e4757" width="30" x="153" y="788"/>
-<text fill="#7786a8" font-size="10" text-anchor="middle" x="168" y="833">#93d67b</text>
-<text fill="#7786a8" font-size="10" text-anchor="middle" x="264" y="783">cyan</text>
+<text fill="#5a6889" font-size="10" text-anchor="middle" x="168" y="833">#93d67b</text>
+<text fill="#5a6889" font-size="10" text-anchor="middle" x="264" y="783">cyan</text>
 <rect fill="#65d9d9" height="30" rx="5" stroke="#3e4757" width="30" x="249" y="788"/>
-<text fill="#7786a8" font-size="10" text-anchor="middle" x="264" y="833">#65d9d9</text>
-<text fill="#7786a8" font-size="10" text-anchor="middle" x="360" y="783">blue</text>
+<text fill="#5a6889" font-size="10" text-anchor="middle" x="264" y="833">#65d9d9</text>
+<text fill="#5a6889" font-size="10" text-anchor="middle" x="360" y="783">blue</text>
 <rect fill="#7db6fe" height="30" rx="5" stroke="#3e4757" width="30" x="345" y="788"/>
-<text fill="#7786a8" font-size="10" text-anchor="middle" x="360" y="833">#7db6fe</text>
-<text fill="#7786a8" font-size="10" text-anchor="middle" x="456" y="783">purple</text>
+<text fill="#5a6889" font-size="10" text-anchor="middle" x="360" y="833">#7db6fe</text>
+<text fill="#5a6889" font-size="10" text-anchor="middle" x="456" y="783">purple</text>
 <rect fill="#bb8eec" height="30" rx="5" stroke="#3e4757" width="30" x="441" y="788"/>
-<text fill="#7786a8" font-size="10" text-anchor="middle" x="456" y="833">#bb8eec</text>
-<text fill="#7786a8" font-size="10" text-anchor="middle" x="552" y="783">red</text>
+<text fill="#5a6889" font-size="10" text-anchor="middle" x="456" y="833">#bb8eec</text>
+<text fill="#5a6889" font-size="10" text-anchor="middle" x="552" y="783">red</text>
 <rect fill="#e58b97" height="30" rx="5" stroke="#3e4757" width="30" x="537" y="788"/>
-<text fill="#7786a8" font-size="10" text-anchor="middle" x="552" y="833">#e58b97</text>
-<text fill="#7786a8" font-size="10" text-anchor="middle" x="648" y="783">red_bright</text>
+<text fill="#5a6889" font-size="10" text-anchor="middle" x="552" y="833">#e58b97</text>
+<text fill="#5a6889" font-size="10" text-anchor="middle" x="648" y="783">red_bright</text>
 <rect fill="#fa9eaa" height="30" rx="5" stroke="#3e4757" width="30" x="633" y="788"/>
-<text fill="#7786a8" font-size="10" text-anchor="middle" x="648" y="833">#fa9eaa</text>
-<text fill="#7786a8" font-size="10" text-anchor="middle" x="744" y="783">green_bright</text>
+<text fill="#5a6889" font-size="10" text-anchor="middle" x="648" y="833">#fa9eaa</text>
+<text fill="#5a6889" font-size="10" text-anchor="middle" x="744" y="783">green_bright</text>
 <rect fill="#a6ea8e" height="30" rx="5" stroke="#3e4757" width="30" x="729" y="788"/>
-<text fill="#7786a8" font-size="10" text-anchor="middle" x="744" y="833">#a6ea8e</text>
-<text fill="#7786a8" font-size="10" text-anchor="middle" x="840" y="783">yellow_bright</text>
+<text fill="#5a6889" font-size="10" text-anchor="middle" x="744" y="833">#a6ea8e</text>
+<text fill="#5a6889" font-size="10" text-anchor="middle" x="840" y="783">yellow_bright</text>
 <rect fill="#ffdf88" height="30" rx="5" stroke="#3e4757" width="30" x="825" y="788"/>
-<text fill="#7786a8" font-size="10" text-anchor="middle" x="840" y="833">#ffdf88</text>
-<text fill="#7786a8" font-size="10" text-anchor="middle" x="936" y="783">blue_bright</text>
+<text fill="#5a6889" font-size="10" text-anchor="middle" x="840" y="833">#ffdf88</text>
+<text fill="#5a6889" font-size="10" text-anchor="middle" x="936" y="783">blue_bright</text>
 <rect fill="#9fc9ff" height="30" rx="5" stroke="#3e4757" width="30" x="921" y="788"/>
-<text fill="#7786a8" font-size="10" text-anchor="middle" x="936" y="833">#9fc9ff</text>
-<text fill="#7786a8" font-size="10" text-anchor="middle" x="1032" y="783">purple_bright</text>
+<text fill="#5a6889" font-size="10" text-anchor="middle" x="936" y="833">#9fc9ff</text>
+<text fill="#5a6889" font-size="10" text-anchor="middle" x="1032" y="783">purple_bright</text>
 <rect fill="#cea2fe" height="30" rx="5" stroke="#3e4757" width="30" x="1017" y="788"/>
-<text fill="#7786a8" font-size="10" text-anchor="middle" x="1032" y="833">#cea2fe</text>
-<text fill="#7786a8" font-size="10" text-anchor="middle" x="1128" y="783">cyan_bright</text>
+<text fill="#5a6889" font-size="10" text-anchor="middle" x="1032" y="833">#cea2fe</text>
+<text fill="#5a6889" font-size="10" text-anchor="middle" x="1128" y="783">cyan_bright</text>
 <rect fill="#7aeded" height="30" rx="5" stroke="#3e4757" width="30" x="1113" y="788"/>
-<text fill="#7786a8" font-size="10" text-anchor="middle" x="1128" y="833">#7aeded</text>
+<text fill="#5a6889" font-size="10" text-anchor="middle" x="1128" y="833">#7aeded</text>
 </svg>

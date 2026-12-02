@@ -88,7 +88,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#0B000000</string>
+				<string>#00000001</string>
 			</dict>
 		</dict>
 		<dict>
@@ -99,7 +99,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#0B000000</string>
+				<string>#00000001</string>
 			</dict>
 		</dict>
 		<dict>
@@ -371,7 +371,7 @@
 				<key>fontStyle</key>
 				<string>underline</string>
 				<key>foreground</key>
-				<string>#0B000000</string>
+				<string>#04000000</string>
 			</dict>
 		</dict>
 		<dict>
@@ -382,7 +382,7 @@
 			<key>settings</key>
 			<dict>
 				<key>foreground</key>
-				<string>#0B000000</string>
+				<string>#02000000</string>
 			</dict>
 		</dict>
 		<dict>

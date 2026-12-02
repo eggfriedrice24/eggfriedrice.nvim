@@ -3,7 +3,7 @@
 # install: source from .zshrc
 
 # zsh-autosuggestions: ghost text in the comment color
-ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=#7786a8"
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=#5a6889"
 
 # zsh-syntax-highlighting: the `main` highlighter styles
 typeset -gA ZSH_HIGHLIGHT_STYLES
@@ -49,4 +49,4 @@ ZSH_HIGHLIGHT_STYLES[redirection]="fg=#8590a2"
 ZSH_HIGHLIGHT_STYLES[commandseparator]="fg=#8590a2"
 ZSH_HIGHLIGHT_STYLES[named-fd]="fg=#8590a2"
 ZSH_HIGHLIGHT_STYLES[numeric-fd]="fg=#8590a2"
-ZSH_HIGHLIGHT_STYLES[comment]="fg=#7786a8"
+ZSH_HIGHLIGHT_STYLES[comment]="fg=#5a6889"

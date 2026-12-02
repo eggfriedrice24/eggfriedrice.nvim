@@ -10,7 +10,7 @@ code_theme_ansi = "../bat/eggfriedrice-ansi.tmTheme"
 
 [colors]
 text = "#b5c0d3"
-muted = "#7786a8"
+muted = "#5a6889"
 accent = "#ffc940"
 heading = "#e58b97"
 link = "#bb8eec"
