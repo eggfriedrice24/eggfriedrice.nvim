@@ -23,20 +23,25 @@ local settings = {
 -- syntaxes use. Punctuation is muted like the editor, but string
 -- delimiters keep the string color so quotes are not greyed out.
 --
--- The token kinds follow the editor's tree-sitter captures, as the syntax
--- table of efr's terminal design (its Code board) lists them: self and
--- this are constants, lifetimes and labels are red like variables, a
--- regex is red with muted delimiters, interpolation marks are purple,
--- arguments of a shell command are red like parameters. A grammar scores
--- a selector by the atoms of its deepest match, so a selector inside a
--- regex repeats the atoms of the rule it must beat (keyword.operator,
--- constant.character.escape).
+-- The token kinds follow the editor's tree-sitter captures: control
+-- keywords are rose and declaration keywords (storage, imports) orange,
+-- names are plain text, modules cyan, a regex is cyan with muted
+-- delimiters, interpolation marks are cyan. A grammar scores a selector by
+-- the atoms of its deepest match, so a selector inside a regex repeats the
+-- atoms of the rule it must beat (keyword.operator,
+-- constant.character.escape), and imports, which most grammars file under
+-- keyword.control, name their own deeper atoms.
 local scopes = {
 	comment = { "Comment", "comment, punctuation.definition.comment" },
 	string = { "String", "string" },
 	escape = { "Escape", "constant.character.escape" },
 	enum_member = { "Enum member", "variable.other.enummember, entity.name.enum-member, constant.other.enum" },
 	keyword = { "Keyword", "keyword, keyword.control, keyword.other" },
+	import = {
+		"Import",
+		"keyword.control.import, keyword.control.export, keyword.control.from, keyword.control.as, keyword.other.import, keyword.other.package, keyword.declaration",
+	},
+	module = { "Module", "entity.name.namespace, entity.name.package, support.module, entity.name.module" },
 	storage = { "Storage", "storage, storage.type, storage.modifier" },
 	decorator = {
 		"Decorator",
@@ -45,7 +50,7 @@ local scopes = {
 	["function"] = { "Function", "entity.name.function, support.function, meta.function-call, variable.function" },
 	type = {
 		"Type",
-		"entity.name.type, entity.name.class, entity.name.struct, entity.name.enum, entity.name.interface, entity.name.namespace, support.type, support.class, entity.other.inherited-class, meta.generic, meta.path",
+		"entity.name.type, entity.name.class, entity.name.struct, entity.name.enum, entity.name.interface, support.type, support.class, entity.other.inherited-class, meta.generic, meta.path",
 	},
 	constant = {
 		"Constant",
@@ -113,38 +118,40 @@ function M.roles(c)
 		{ "comment", { fg = "comment", italic = true } },
 		{ "string", { fg = "green" } },
 		{ "escape", { fg = "cyan" } },
-		{ "enum_member", { fg = "cyan" } },
-		{ "keyword", { fg = "purple" } },
-		{ "storage", { fg = "purple" } },
+		{ "enum_member", { fg = "orange" } },
+		{ "keyword", { fg = "red" } },
+		{ "import", { fg = "orange" } },
+		{ "storage", { fg = "orange" } },
 		{ "decorator", { fg = "purple" } },
 		{ "function", { fg = "yellow" } },
-		{ "type", { fg = "yellow" } },
-		{ "constant", { fg = "yellow" } },
-		{ "number", { fg = "yellow" } },
-		{ "attribute", { fg = "yellow" } },
-		{ "variable", { fg = "red" } },
-		{ "property", { fg = "red" } },
-		{ "label", { fg = "red" } },
+		{ "type", { fg = "blue" } },
+		{ "module", { fg = "cyan" } },
+		{ "constant", { fg = "orange" } },
+		{ "number", { fg = "orange" } },
+		{ "attribute", { fg = "orange" } },
+		{ "variable", { fg = "fg" } },
+		{ "property", { fg = "fg" } },
+		{ "label", { fg = "purple" } },
 		{ "tag", { fg = "red" } },
-		{ "operator", { fg = "blue" } },
-		{ "keyword_operator", { fg = "purple" } },
+		{ "operator", { fg = "fg" } },
+		{ "keyword_operator", { fg = "red" } },
 		{ "punctuation", { fg = "fg_dark" } },
 		{ "type_annotation", { fg = "fg_dark" } },
-		{ "interpolation", { fg = "purple" } },
-		{ "regex", { fg = "red" } },
+		{ "interpolation", { fg = "cyan" } },
+		{ "regex", { fg = "cyan" } },
 		{ "regex_delimiter", { fg = "fg_dark" } },
 		{ "unquoted", { fg = "fg" } },
 		{ "invalid", { fg = "red", underline = true } },
-		{ "markup_heading", { fg = "red", bold = true } },
-		{ "markup_bold", { bold = true } },
+		{ "markup_heading", { fg = "yellow", bold = true } },
+		{ "markup_bold", { fg = "fg_bright", bold = true } },
 		{ "markup_italic", { italic = true } },
-		{ "markup_link", { fg = "purple", underline = true } },
-		{ "markup_code", { fg = "green" } },
-		{ "markup_list", { fg = "yellow" } },
+		{ "markup_link", { fg = "blue", underline = true } },
+		{ "markup_code", { fg = "cyan" } },
+		{ "markup_list", { fg = "orange" } },
 		{ "markup_quote", { fg = "comment", italic = true } },
 		{ "diff_inserted", { fg = "green" } },
-		{ "diff_deleted", { fg = "red" } },
-		{ "diff_changed", { fg = "yellow" } },
+		{ "diff_deleted", { fg = "git_delete" } },
+		{ "diff_changed", { fg = "git_change" } },
 		{ "diff_header", { fg = "cyan", plain = true } },
 	}
 end
@@ -285,6 +292,10 @@ local function ansi(key)
 	if key == "fg" or key == "fg_dark" then
 		return "#00000001"
 	end
+	-- roles without a slot take the nearest one: orange the bright rose (its
+	-- lightness, and apart from the rose of control keywords), the git roles
+	-- their accents
+	key = ({ orange = "red_bright", git_delete = "red", git_change = "blue" })[key] or key
 	for slot, name in ipairs(require("eggfriedrice.extra.palette").ansi) do
 		if name == key then
 			return ("#%02X000000"):format(slot - 1)
