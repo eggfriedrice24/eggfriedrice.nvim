@@ -21,15 +21,15 @@ function M.get(config)
 		bg_dark = "#080b13", -- floats, sidebars, statusline
 		bg_light = "#182030", -- cursorline (a band that reads), colorcolumn, raised bar blocks
 		fg = "#b5c0d3", -- cool grey-blue: identifiers, prose; sits back so the warm accents read warm (10.3:1)
-		fg_dark = "#8590a2", -- punctuation and operators, same cool hue
+		fg_dark = "#8590a2", -- declaration keywords, punctuation and operators, same cool hue (5.9:1)
 		fg_gutter = "#3e4757", -- decorative: whitespace, indent guides, scrollbar thumbs (2:1)
 		fg_gutter_ui = "#5b6577", -- readable gutter: line numbers, splits, inactive statusline (3.2:1)
 
-		-- Accents. In code: one warm family for structure (yolk functions and
-		-- types, pale yolk declaration keywords), blue control flow,
-		-- rose literals and tags, green strings. Orange, cyan and purple serve
+		-- Accents. In code: the yolk for functions and types, blue control
+		-- flow, rose literals and tags, green strings; declaration keywords
+		-- recede with the punctuation. Orange, cyan and purple serve
 		-- the UI (modes, folders, diagnostics, ANSI) and stay out of code.
-		yellow = "#ffc940", -- yolk, fixed: functions and types, headings, cursor (12.3:1)
+		yellow = "#ffc940", -- yolk, fixed: functions and types, headings, folders, cursor (12.3:1)
 		orange = "#f8a16b", -- UI: modes, ANSI (9.3:1)
 		red = "#e58b97", -- rose: numbers, booleans, nil, constants, tags (7.6:1)
 		green = "#93d67b", -- strings (10.9:1)
@@ -42,14 +42,14 @@ function M.get(config)
 		-- to the gamut), so bold terminal text reads as the same colour.
 		red_bright = "#fa9eaa",
 		green_bright = "#a6ea8e",
-		yellow_bright = "#ffdf88", -- pale yolk: declaration keywords in code (14.5:1)
+		yellow_bright = "#ffdf88",
 		blue_bright = "#9fc9ff",
 		purple_bright = "#cea2fe",
 		cyan_bright = "#7aeded",
 		fg_bright = "#dfe7f4", -- bold markup, ANSI 15
 
 		-- Semantic
-		comment = "#7786a8", -- slate-blue cursive: the cool family one step down (5.2:1)
+		comment = "#5a6889", -- slate-blue cursive, a tier below keywords and punctuation (3.4:1)
 		selection = "#22314e", -- Visual, references, the picker's current row (fg on it 7.6:1)
 		border = "#576173", -- float and popup edges, 3:1, not an accent
 
