@@ -92,7 +92,7 @@ local function roles(c)
 		keyword = { fill = c.yellow_bright }, -- declarations
 		control = { fill = c.blue },
 		fn = { fill = c.yellow },
-		type = { fill = c.yellow_bright },
+		type = { fill = c.yellow },
 		const = { fill = c.red },
 		module = { fill = c.fg },
 		string = { fill = c.green },

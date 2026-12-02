@@ -616,7 +616,7 @@
         "fg": "#ffc940"
       },
       "type": {
-        "fg": "#ffdf88"
+        "fg": "#ffc940"
       },
       "module": {
         "fg": "#b5c0d3"
@@ -1185,7 +1185,7 @@
       "syntax_variable": "#b5c0d3",
       "syntax_string": "#93d67b",
       "syntax_number": "#e58b97",
-      "syntax_type": "#ffdf88",
+      "syntax_type": "#ffc940",
       "syntax_operator": "#8590a2",
       "syntax_punctuation": "#8590a2"
     },

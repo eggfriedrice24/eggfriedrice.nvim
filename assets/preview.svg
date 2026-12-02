@@ -16,19 +16,19 @@
 <text fill="#5b6577" text-anchor="end" x="56" y="108">2</text>
 <text x="72" xml:space="preserve" y="108"><tspan fill="#7786a8" font-style="italic">// retry until the api answers</tspan></text>
 <text fill="#5b6577" text-anchor="end" x="56" y="129">3</text>
-<text x="72" xml:space="preserve" y="129"><tspan fill="#ffdf88">interface</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#ffdf88">Config</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#8590a2">{</tspan></text>
+<text x="72" xml:space="preserve" y="129"><tspan fill="#ffdf88">interface</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#ffc940">Config</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#8590a2">{</tspan></text>
 <text fill="#5b6577" text-anchor="end" x="56" y="150">4</text>
-<text x="72" xml:space="preserve" y="150"><tspan fill="#b5c0d3">  </tspan><tspan fill="#b5c0d3">host</tspan><tspan fill="#8590a2">:</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#ffdf88">string</tspan></text>
+<text x="72" xml:space="preserve" y="150"><tspan fill="#b5c0d3">  </tspan><tspan fill="#b5c0d3">host</tspan><tspan fill="#8590a2">:</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#ffc940">string</tspan></text>
 <text fill="#5b6577" text-anchor="end" x="56" y="171">5</text>
-<text x="72" xml:space="preserve" y="171"><tspan fill="#b5c0d3">  </tspan><tspan fill="#b5c0d3">port</tspan><tspan fill="#8590a2">:</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#ffdf88">number</tspan></text>
+<text x="72" xml:space="preserve" y="171"><tspan fill="#b5c0d3">  </tspan><tspan fill="#b5c0d3">port</tspan><tspan fill="#8590a2">:</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#ffc940">number</tspan></text>
 <text fill="#5b6577" text-anchor="end" x="56" y="192">6</text>
-<text x="72" xml:space="preserve" y="192"><tspan fill="#b5c0d3">  </tspan><tspan fill="#b5c0d3">secure</tspan><tspan fill="#8590a2">:</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#ffdf88">boolean</tspan></text>
+<text x="72" xml:space="preserve" y="192"><tspan fill="#b5c0d3">  </tspan><tspan fill="#b5c0d3">secure</tspan><tspan fill="#8590a2">:</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#ffc940">boolean</tspan></text>
 <text fill="#5b6577" text-anchor="end" x="56" y="213">7</text>
 <text x="72" xml:space="preserve" y="213"><tspan fill="#8590a2">}</tspan></text>
 <text fill="#5b6577" text-anchor="end" x="56" y="234">8</text>
 <text x="72" xml:space="preserve" y="234"><tspan fill="#ffdf88">const</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#e58b97">MAX_RETRIES</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#8590a2">=</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#e58b97">3</tspan></text>
 <text fill="#5b6577" text-anchor="end" x="56" y="255">9</text>
-<text x="72" xml:space="preserve" y="255"><tspan fill="#ffdf88">export</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#ffdf88">const</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#ffc940">boot</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#8590a2">=</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#ffdf88">async</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#8590a2">(</tspan><tspan fill="#b5c0d3">cfg</tspan><tspan fill="#8590a2">:</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#ffdf88">Config</tspan><tspan fill="#8590a2">)</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#8590a2">=&gt;</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#8590a2">{</tspan></text>
+<text x="72" xml:space="preserve" y="255"><tspan fill="#ffdf88">export</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#ffdf88">const</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#ffc940">boot</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#8590a2">=</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#ffdf88">async</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#8590a2">(</tspan><tspan fill="#b5c0d3">cfg</tspan><tspan fill="#8590a2">:</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#ffc940">Config</tspan><tspan fill="#8590a2">)</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#8590a2">=&gt;</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#8590a2">{</tspan></text>
 <rect fill="#182030" height="21" width="576" x="24" y="261"/>
 <text fill="#ffc940" font-weight="bold" text-anchor="end" x="56" y="276">10</text>
 <text x="72" xml:space="preserve" y="276"><tspan fill="#b5c0d3">  </tspan><tspan fill="#ffdf88">const</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#b5c0d3">url</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#8590a2">=</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#93d67b">`https://</tspan><tspan fill="#7db6fe">${</tspan><tspan fill="#b5c0d3">cfg</tspan><tspan fill="#8590a2">.</tspan><tspan fill="#b5c0d3">host</tspan><tspan fill="#7db6fe">}</tspan><tspan fill="#93d67b">:</tspan><tspan fill="#7db6fe">${</tspan><tspan fill="#b5c0d3">cfg</tspan><tspan fill="#8590a2">.</tspan><tspan fill="#b5c0d3">port</tspan><tspan fill="#7db6fe">}</tspan><tspan fill="#93d67b">`</tspan></text>
@@ -43,16 +43,16 @@
 <text fill="#5b6577" text-anchor="end" x="633" y="129">3</text>
 <text x="649" xml:space="preserve" y="129"><tspan fill="#7786a8" font-style="italic">// Server owns one listener</tspan></text>
 <text fill="#5b6577" text-anchor="end" x="633" y="150">4</text>
-<text x="649" xml:space="preserve" y="150"><tspan fill="#ffdf88">type</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#ffdf88">Server</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#ffdf88">struct</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#8590a2">{</tspan></text>
+<text x="649" xml:space="preserve" y="150"><tspan fill="#ffdf88">type</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#ffc940">Server</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#ffdf88">struct</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#8590a2">{</tspan></text>
 <text fill="#5b6577" text-anchor="end" x="633" y="171">5</text>
-<text x="649" xml:space="preserve" y="171"><tspan fill="#b5c0d3">    </tspan><tspan fill="#b5c0d3">Addr</tspan><tspan fill="#b5c0d3">    </tspan><tspan fill="#ffdf88">string</tspan></text>
+<text x="649" xml:space="preserve" y="171"><tspan fill="#b5c0d3">    </tspan><tspan fill="#b5c0d3">Addr</tspan><tspan fill="#b5c0d3">    </tspan><tspan fill="#ffc940">string</tspan></text>
 <text fill="#5b6577" text-anchor="end" x="633" y="192">6</text>
-<text x="649" xml:space="preserve" y="192"><tspan fill="#b5c0d3">    </tspan><tspan fill="#b5c0d3">Retries</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#ffdf88">int</tspan></text>
+<text x="649" xml:space="preserve" y="192"><tspan fill="#b5c0d3">    </tspan><tspan fill="#b5c0d3">Retries</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#ffc940">int</tspan></text>
 <text fill="#5b6577" text-anchor="end" x="633" y="213">7</text>
 <text x="649" xml:space="preserve" y="213"><tspan fill="#8590a2">}</tspan></text>
 <text fill="#5b6577" text-anchor="end" x="633" y="234">8</text>
 <text fill="#5b6577" text-anchor="end" x="633" y="255">9</text>
-<text x="649" xml:space="preserve" y="255"><tspan fill="#ffdf88">func</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#8590a2">(</tspan><tspan fill="#b5c0d3">s</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#8590a2">*</tspan><tspan fill="#ffdf88">Server</tspan><tspan fill="#8590a2">)</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#ffc940">Start</tspan><tspan fill="#8590a2">()</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#ffdf88">error</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#8590a2">{</tspan></text>
+<text x="649" xml:space="preserve" y="255"><tspan fill="#ffdf88">func</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#8590a2">(</tspan><tspan fill="#b5c0d3">s</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#8590a2">*</tspan><tspan fill="#ffc940">Server</tspan><tspan fill="#8590a2">)</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#ffc940">Start</tspan><tspan fill="#8590a2">()</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#ffc940">error</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#8590a2">{</tspan></text>
 <text fill="#5b6577" text-anchor="end" x="633" y="276">10</text>
 <text x="649" xml:space="preserve" y="276"><tspan fill="#b5c0d3">    </tspan><tspan fill="#b5c0d3">log</tspan><tspan fill="#8590a2">.</tspan><tspan fill="#ffc940">Printf</tspan><tspan fill="#8590a2">(</tspan><tspan fill="#93d67b">"listening on %s</tspan><tspan fill="#7db6fe">\n</tspan><tspan fill="#93d67b">"</tspan><tspan fill="#8590a2">,</tspan><tspan fill="#b5c0d3"> </tspan><tspan fill="#b5c0d3">s</tspan><tspan fill="#8590a2">.</tspan><tspan fill="#b5c0d3">Addr</tspan><tspan fill="#8590a2">)</tspan></text>
 <text fill="#5b6577" text-anchor="end" x="633" y="297">11</text>
