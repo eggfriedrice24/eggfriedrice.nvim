@@ -12,70 +12,82 @@ local M = {}
 ---@param config? eggfriedrice.Config
 ---@return table
 function M.get(config)
+	-- OKLCH on five lightness tiers: surfaces 0.15-0.32, gutter 0.40-0.50,
+	-- receding 0.60-0.70, accents 0.72-0.82 (chroma 0.10-0.14), text
+	-- 0.82-0.93. The yolk sits above them all at L 0.86, C 0.157.
 	local c = {
-		-- Base (halcyon-inspired navy)
+		-- Surfaces (the navy is fixed)
 		bg = "#0d111a",
-		bg_dark = "#090c13",
-		bg_light = "#121722",
-		fg = "#d8d3c3", -- rice: warm cream
-		fg_dark = "#a8a396",
-		fg_gutter = "#46516c", -- decorative: whitespace, indent guides, scrollbar thumbs (2.4:1, on purpose)
-		fg_gutter_ui = "#586480", -- readable gutter: line numbers, inactive statusline, dividers (3.2:1)
+		bg_dark = "#080b13", -- floats, sidebars, statusline
+		bg_light = "#121721", -- cursorline, colorcolumn, raised bar blocks
+		fg = "#ccc5b7", -- rice cream: identifiers, prose (11:1)
+		fg_dark = "#a49e94", -- punctuation, same warm hue (7.1:1)
+		fg_gutter = "#3e4757", -- decorative: whitespace, indent guides, scrollbar thumbs (2:1)
+		fg_gutter_ui = "#5b6577", -- readable gutter: line numbers, splits, inactive statusline (3.2:1)
 
-		-- Palette. Roles follow One Dark Pro: red is the identifier
-		-- color (variables, fields, keys, tags), purple the keyword
-		-- color, blue the operator color (their cyan). Yellow, the
-		-- signature, takes their yellow, blue and orange roles at once:
-		-- types, builtins, functions, and literals. Orange is dormant.
-		yellow = "#ffc940", -- yolk: functions, types, builtins, numbers, booleans, constants, attributes
-		orange = "#fc9a2c", -- dormant: not assigned to any group
-		green = "#60e654", -- strings
-		cyan = "#78e2d6", -- escapes, enum members, UI accents
-		blue = "#6cb8ff", -- operators (One Dark Pro uses cyan here)
-		purple = "#c084fc", -- keywords, decorators
-		red = "#e06c75", -- variables, fields, keys, tags, errors
+		-- Accents. Roles: yolk calls and definitions, orange declarations,
+		-- literals and JSX attributes, rose control flow and JSX tags, blue
+		-- types, green strings, cyan modules and the non-literal parts of
+		-- strings, purple the rare language oddity (this, decorators).
+		yellow = "#ffc940", -- yolk, fixed: calls and definitions, headings, cursor (12.3:1)
+		orange = "#f8a16b", -- declarations, literals, JSX attributes (9.3:1)
+		red = "#e58b97", -- rose: control flow, JSX tags (7.6:1)
+		green = "#93d67b", -- strings (10.9:1)
+		cyan = "#65d9d9", -- modules, escapes, ${ } braces, inline code (11.2:1)
+		blue = "#7db6fe", -- types; info and git change (9:1)
+		purple = "#bb8eec", -- this/self, decorators, doc tags (7.4:1)
 
 		-- Bright tier: ANSI 9-15 in :terminal and the terminal extras.
-		-- Each is its base color lifted 0.04 OKLCH lightness with hue
-		-- held, so bold text reads as the same color, only lit.
-		red_bright = "#fb6c7a",
-		green_bright = "#57f749",
-		yellow_bright = "#ffda87",
-		blue_bright = "#88c4ff",
-		purple_bright = "#c996ff",
-		cyan_bright = "#5cf5e6",
-		fg_bright = "#f2eddd",
+		-- Each accent lifted 0.06 OKLCH lightness with hue held (clipped
+		-- to the gamut), so bold terminal text reads as the same colour.
+		red_bright = "#fa9eaa",
+		green_bright = "#a6ea8e",
+		yellow_bright = "#ffdf88",
+		blue_bright = "#9fc9ff",
+		purple_bright = "#cea2fe",
+		cyan_bright = "#7aeded",
+		fg_bright = "#ede7dc", -- bold markup, ANSI 15 (15.3:1)
 
 		-- Semantic
-		comment = "#8695b7", -- halcyon blue-gray: recedes on navy
-		selection = "#2f3b54",
-		border = "#c9a747", -- accent border: active panes, floats, popups
-		search_selected = "#907a41", -- current search match: lit gold that carries dark text
+		comment = "#738698", -- cool slate in the cursive italic: recedes against warm text (5:1)
+		selection = "#22314e", -- Visual, references, the picker's current row (fg on it 7.6:1)
+		border = "#576173", -- float and popup edges, 3:1, not an accent
 
 		none = "NONE",
 	}
 
-	-- Diagnostic
-	c.error = c.red
-	c.warning = c.yellow
-	c.info = c.cyan
-	c.hint = c.green
+	-- Current search match: a lit gold that carries dark text at 7:1
+	c.search_selected = util.tint(c.yellow, 0.700, 0.125)
 
-	-- Git
+	-- Diagnostic: error is the most saturated colour in the theme, warning a
+	-- mustard below the yolk, hint a dimmed cyan
+	c.error = util.tint(c.red, 0.655, 0.165)
+	c.warning = util.tint(c.yellow, 0.760, 0.150)
+	c.info = c.blue
+	c.hint = util.tint(c.cyan, 0.725, 0.060)
+
+	-- Git: delete darker than add, change blue (not the yolk)
 	c.git_add = c.green
-	c.git_change = c.yellow
-	c.git_delete = c.red
+	c.git_change = c.blue
+	c.git_delete = util.tint(c.red, 0.650, 0.130)
 
-	-- Derived backgrounds. Diff tints sit at one OKLCH lightness and chroma
-	-- in each accent's hue, so add, change and delete read as one family.
+	-- Derived backgrounds, by OKLCH lightness and chroma in each accent's hue.
+	-- add/change/delete/text serve :diff; the line_ and char_ pairs serve the
+	-- review view, where whole changed lines only whisper and the changed words
+	-- carry the colour.
 	c.diff = {
-		add = util.tint(c.green, 0.27, 0.045),
-		change = util.tint(c.yellow, 0.27, 0.045),
-		delete = util.tint(c.red, 0.27, 0.045),
-		text = util.blend(c.yellow, c.bg, 0.30),
+		add = util.tint(c.green, 0.310, 0.050),
+		change = util.tint(c.blue, 0.258, 0.036),
+		delete = util.tint(c.red, 0.235, 0.056),
+		text = util.tint(c.blue, 0.345, 0.066),
+		line_add = util.tint(c.green, 0.220, 0.028),
+		line_delete = util.tint(c.red, 0.200, 0.032),
+		char_add = util.tint(c.green, 0.350, 0.075),
+		char_delete = util.tint(c.red, 0.275, 0.085),
+		line_move = util.tint(c.blue, 0.215, 0.030),
 	}
-	c.search = util.blend(c.yellow, c.bg, 0.30)
-	c.scope = util.blend(c.yellow, c.bg, 0.45)
+	c.search = util.blend(c.yellow, c.bg, 0.22)
+	c.scope = util.blend(c.comment, c.bg, 0.55)
 
 	if config and config.on_colors then
 		config.on_colors(c)
