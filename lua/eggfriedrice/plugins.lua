@@ -124,6 +124,18 @@ function M.get(c, config)
 		SnacksFooterKey = { fg = c.fg_dark },
 		SnacksFooterDesc = { fg = c.comment },
 
+		-- snacks.nvim dashboard: the keys are the one yolk, the actions plain
+		-- text, icons and the footer recede
+		SnacksDashboardHeader = { fg = c.yellow },
+		SnacksDashboardTitle = { fg = c.fg_dark },
+		SnacksDashboardKey = { fg = c.yellow },
+		SnacksDashboardDesc = { fg = c.fg },
+		SnacksDashboardIcon = { fg = c.fg_dark },
+		SnacksDashboardFile = { fg = c.fg },
+		SnacksDashboardDir = { fg = c.comment },
+		SnacksDashboardSpecial = { fg = c.fg_dark },
+		SnacksDashboardFooter = { fg = c.comment },
+
 		-- codediff.nvim. Its line and word tints come from its own config (set
 		-- it to the GitSigns*Preview and *Inline groups above); everything here
 		-- it only defines when the theme has not. Changed line numbers carry
